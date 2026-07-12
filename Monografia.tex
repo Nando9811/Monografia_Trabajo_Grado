@@ -1,0 +1,181 @@
+% ================================================================================================ %
+% Monografía de trabajo de grado - FIET Univerisidad del Cauca
+% ================================================================================================ %
+
+\documentclass[12pt,letterpaper,oneside]{report}
+
+% ------------------------------------------ %
+% Idioma y Codificación
+% ------------------------------------------ %
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% ------------------------------------------ %
+% Uso de Times New Roman
+% ------------------------------------------ %
+\usepackage{newtxtext,newtxmath}
+
+% ------------------------------------------ %
+% Margenes
+% ------------------------------------------ %
+\usepackage[
+    left=3cm,
+    right=3cm,
+    top=3cm,
+    bottom=3cm
+    ]{geometry}
+
+% ------------------------------------------ %
+% Interlineado y espaciado
+% ------------------------------------------ %
+\usepackage{setspace}
+\onehalfspacing
+
+\setlength{\parskip}{6pt}
+
+% ------------------------------------------ %
+% Paquetes adicionales
+% ------------------------------------------ %
+\usepackage{ragged2e}
+\usepackage{tocloft}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{pgfgantt}
+\usepackage{fancyhdr}
+
+% ------------------------------------------ %
+% Ajuste de Tabla de Contenidos y Otros
+% ------------------------------------------ %
+\addto\captionsspanish{
+    \renewcommand{\contentsname}{TABLA DE CONTENIDO}
+    }
+
+\addto\captionsspanish{
+    \renewcommand{\tablename}{Tabla}
+    }
+    
+\makeatletter
+\renewcommand{\tableofcontents}{
+    \begin{center}
+        \Large\bfseries TABLA DE CONTENIDO
+    \end{center}
+    \vspace{1em}
+    \@starttoc{toc}
+}
+\makeatother
+
+\fancyhf{}
+\fancyhead[R]{\thepage}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[R]{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\thetable}{\arabic{table}}
+
+
+\titleformat{\section}
+  {\Large\bfseries}{\thesection}{1em}{}
+
+% ------------------------------------------ %
+% Información del documento
+% ------------------------------------------ %
+\title{
+    Diseño e Implementación de una Aplicación Móvil con Retroalimentación Háptica y Sonora para
+    la Reducción de la Nomofobia en Jóvenes Adultos
+}
+
+\author{
+    \IEEEauthorblockN{
+        Maria Jose Cabrera Pantoja \and
+        Fernando Molina Plaza
+    }
+    \IEEEauthorblockA{
+        Universidad del Cauca\\
+        Facultad de Ingeniería en Electrónica y Telecomunicaciones\\
+        Correos: mcabrerap@unicauca.edu.co, fmolinap@unicauca.edu.co
+    }
+}
+
+% ------------------------------------------ %
+% Documento
+% ------------------------------------------ %
+\begin{document}
+
+\input{capitulos/portada.tex}
+
+\newpage
+
+\input{capitulos/subportada.tex}
+
+\newpage
+
+\pagestyle{fancy}
+
+
+\section*{{\LARGE Agradecimientos}}
+\input{capitulos/agradecimientos.tex}
+
+\newpage
+
+\section*{{\LARGE Abstract}}
+\input{capitulos/abstract.tex}
+
+\newpage
+
+\section*{\LARGE Resumen}
+\input{capitulos/resumen.tex}
+
+\newpage
+
+\justifying
+\tableofcontents
+\newpage
+
+\chapter{Introducción}
+
+\newpage
+
+\chapter{Revisión de Literatura y Trabajos Relacionados}
+
+\newpage
+
+\chapter{Diseño y Desarrollo de la Aplicación Móvil}
+
+\newpage
+
+\chapter{Implementación}
+
+\newpage
+
+\chapter{Validación y Análisis de Resultados}
+\newpage
+
+\chapter{Conclusiones}
+
+\newpage
+
+% ------------------------------------------ %
+% Bibliografía (BibTeX - IEEE)
+% ------------------------------------------ %
+%\bibliographystyle{IEEEtran}
+%\bibliography{Bibliografia}
+
+\end{document}
