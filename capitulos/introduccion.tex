@@ -1,0 +1,112 @@
+En este capítulo se presenta una introducción al tema de investigación, el planteamiento del problema, los objetivos del proyecto. Además, se describe la metodología de trabajo. Finalmente, se menciona la estructura del documento.
+
+\addto\captionsspanish{
+    \renewcommand{\contentsname}{Tabla de contenido}
+    }
+\makeatletter
+\renewcommand{\tableofcontents}{
+    \begin{flushleft}
+        \Large\bfseries Tabla de Contenido
+    \end{flushleft}
+    \vspace{1em}
+    \@starttoc{toc}
+}
+\makeatother
+
+\etocsettocdepth{section}
+\localtableofcontents
+
+\section{Planteamiento del problema}
+
+En la actualidad, el uso de los teléfonos inteligentes se ha consolidado como un elemento esencial en la vida cotidiana, al facilitar la comunicación, el acceso a la información, el entretenimiento y el desarrollo de actividades tanto académicas como laborales. No obstante, diversos estudios han evidenciado que el incremento sostenido en el tiempo de uso de smartphones ha dado lugar a hábitos tecnológicos poco saludables, especialmente en jóvenes adultos y estudiantes universitarios  \cite{ELHAI2017251}, \cite{MontagWalla2016}. Esta población presenta una alta exposición diaria a los dispositivos electrónicos, lo cual plantea desafíos significativos en términos de bienestar y autorregulación del uso de la tecnología.
+
+La elevada disponibilidad y portabilidad del smartphone, junto con la necesidad constante de interacción digital, han favorecido el incremento progresivo del tiempo de uso del dispositivo entre los jóvenes adultos. Investigaciones recientes evidencian que esta población dedica, en promedio, entre 4 y 6 horas diarias al teléfono móvil, consolidando patrones de exposición prolongada a lo largo del día \cite{Andrews2015}. Este uso intensivo no solo incrementa la dependencia hacia el dispositivo, sino que también interfiere en la organización de las actividades cotidianas y en la capacidad de autorregulación del tiempo de uso, configurando un escenario propicio para la aparición de conductas problemáticas asociadas al teléfono inteligente. 
+
+Adicionalmente, se ha identificado que el uso del smartphone durante horas previas al descanso es una práctica ampliamente extendida entre los jóvenes adultos. Estudios recientes reportan que una proporción significativa de estudiantes universitarios utiliza el teléfono móvil antes de dormir, lo cual se asocia con una disminución en la calidad y duración del sueño \cite{Joshi2021}. Investigaciones basadas en mediciones objetivas del uso del teléfono móvil han demostrado que los individuos con mayores niveles de uso presentan una reducción significativa en el tiempo total del sueño y una mayor probabilidad de experimentar problemas relacionados con el descanso nocturno \cite{Lemola2015}.
+
+En este contexto emerge la nomofobia, definida como el miedo o ansiedad experimentados ante la imposibilidad de utilizar el teléfono móvil o de mantenerse conectado \cite{YildirimCorreia2015}. Estudios realizados mediante instrumentos válidos como la Nomophobia Questionnaire (NMP-Q) indican que entre el 30\% y el 50\% de los jóvenes adultos presentan niveles moderados o severos de nomofobia, lo que evidencia una alta prevalencia de este fenómeno en entornos universitarios \cite{YildirimCorreia2015}, a\cite{LeonMejia2021}. Estos resultados confirman que la nomofobia constituye una problemática relevante asociada a patrones de dependencia tecnológica. 
+
+Diversas investigaciones han evidenciado que el uso excesivo del smartphone y la dependencia hacia este dispositivo se asocian con múltiples consecuencias negativas en la salud y el bienestar en los jóvenes adultos. En particular, se ha identificado una relación significativa entre el uso prolongado del teléfono móvil y el incremento de síntomas de ansiedad, estrés y dificultades en la regulación emocional \cite{ELHAI2020105962}, \cite{healthcare11142066}. Así mismo, investigaciones previas han demostrado que la utilización frecuente del smartphone, especialmente durante horas nocturnas, se asocia con alteraciones en la calidad y duración del sueño, lo que repercute negativamente en el descanso y en el funcionamiento diario de los estudiantes universitarios \cite{EXELMANS201693}. Estas afectaciones pueden derivar, a su vez, en una disminución del rendimiento académico, problemas de concentración y deterioro de las relaciones sociales, en la calidad de los jóvenes adultos \cite{SAMAHA2016321}, \cite{LEPP2014343}.
+
+A pesar del creciente interés académico en el estudio de la nomofobia y del uso problemático del smartphone, la mayoría de las estrategias reportadas se centran en enfoques educativos o intervenciones psicológicas tradicionales. Si bien existen aplicaciones móviles orientadas a limitar el tiempo de uso del dispositivo, estas suelen basarse en mecanismos de control externo que pueden afectar la aceptación y adherencia por parte de los usuarios \cite{vanVelthoven2018}. En particular, se identifica una limitada disponibilidad de soluciones tecnológicas que integren estrategias de autorregulación apoyadas en retroalimentación háptica y sonora como mecanismo orientado a la reducción del uso problemático del smartphone \cite{Hampton2025}.
+
+Dadas las circunstancias descritas, es posible observar que la nomofobia actúa como una telaraña invisible que atrapa progresivamente a los jóvenes adultos, condicionando sus hábitos cotidianos y su relación con el smartphone. En este escenario, se evidencia la necesidad de diseñar e implementar una aplicación móvil orientada a la reducción de la nomofobia, que aproveche las capacidades sensoriales del propio dispositivo para generar alertas no intrusivas y promover hábitos de uso más conscientes y equilibrados. La incorporación de retroalimentación háptica y sonora permite proponer una solución tecnológica innovadora, alineada con los principios del bienestar digital y con las tendencias actuales en el desarrollo de aplicaciones centradas en el usuario, contribuyendo a la mitigación de los efectos asociados al uso excesivo del teléfono inteligente.
+
+\section{Pregunta de investigación}
+
+En este contexto, surge la siguiente pregunta de investigación: 
+
+\textit{¿Cómo puede una aplicación móvil con retroalimentación háptica y sonora contribuir a la reducción de los niveles de nomofobia, medidos mediante el Nomophobia Questionnaire (NMP-Q), en jóvenes adultos?}
+
+\section{Objetivos}
+
+\subsection{Objetivo General}
+
+Desarrollar una aplicación móvil con retroalimentación háptica y sonora orientada a la reducción de los niveles de nomofobia en jóvenes adultos, promoviendo un uso más consciente y equilibrado del smartphone.
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+    \item •	Analizar los patrones de uso del smartphone y los niveles de nomofobia en jóvenes adultos entre 18 y 26 años de la comunidad académica universitaria de la Universidad del Cauca y de otras instituciones de educación superior, mediante la aplicación del cuestionario validado NMP-Q, con el fin de determinar hábitos de uso y factores asociados al uso problemático del dispositivo.
+    \item Desarrollar una aplicación móvil que integre el monitoreo del uso del smartphone y mecanismos de retroalimentación háptica y sonora, orientados a la autorregulación y a la reducción de conductas de uso problemático del dispositivo.
+    \item Evaluar la efectividad de la aplicación móvil mediante pruebas con usuarios, comparando los niveles de nomofobia antes y después de la intervención a través del cuestionario NMP-Q.
+\end{itemize}
+
+\section{Metodología}
+
+Dado que el objetivo del proyecto es diseñar e implementar una aplicación móvil orientada a control de la nomofobia en jóvenes, la metodología seleccionada es el \textit{Diseño Centrado en el Usuario (DCU)}, ya que permite comprender las necesidades reales de los jóvenes, definir requisitos funcionales y de experiencia de uso, y evaluar la aplicación mediante pruebas y medición de niveles de nomofobia antes y después de la intervención. 
+El enfoque metodológico se estructura en fases secuenciales e iterativas, garantizando que la solución propuesta responda de manera efectiva a los patrones de uso del smartphone y favorezca la autorregulación del comportamiento digital.
+
+\begin{enumerate}
+    \item \textbf{Análisis del usuario y contexto} \\
+    En esta fase se realiza la caracterización de los jóvenes participantes, identificando su nivel inicial de nomofobia mediante la aplicación del cuestionario validado NMP-Q. Este análisis permite comprender los patrones de uso del smartphone, identificar necesidades reales y definir los escenarios de uso de la aplicación móvil. \\
+
+    \item \textbf{Definición de requisitos funcionales y no funcionales} \\
+    Con base en la información obtenida durante el análisis del usuario y la revisión bibliográfica, se establecen los requisitos funcionales y no funcionales de la aplicación. Estos incluyen funcionalidades como el monitoreo del uso del smartphone, la aplicación del cuestionario NMP-Q, la visualización de datos y la implementación de mecanismos de retroalimentación háptica y sonora orientados a la autorregulación del usuario. \\
+
+    \item \textbf{Diseño de prototipos y experiencia de usuario} \\
+    En esta etapa se desarrollan prototipos iniciales que permiten estructurar la interfaz de la aplicación y definir las principales interacciones con el usuario. Los prototipos son evaluados mediante pruebas preliminares con usuarios, lo que permite identificar oportunidades de mejora y ajustar el diseño antes de la implementación definitiva, garantizando una experiencia de uso intuitiva y comprensible. \\
+
+    \item \textbf{Desarrollo iterativo de la aplicación} \\
+    A partir de los prototipos validados, se lleva a cabo el desarrollo de la aplicación móvil mediante ciclos iterativos de diseño, prueba y ajuste. Para este proceso se adopta un enfoque ágil basado en Scrum, lo que facilita la planificación, el control del progreso y la incorporación continua de retroalimentación por parte de los usuarios. \\
+
+    \item  \textbf{Implementación} \\
+    En esta fase se realiza el desarrollo completo de la aplicación móvil, integrando las funcionalidades definidas previamente, tales como el monitoreo del uso del smartphone, la aplicación del cuestionario NMP-Q y los mecanismos de retroalimentación háptica y sonora. El desarrollo se realiza de manera iterativa, incorporando pruebas internas y revisiones periódicas para garantizar la estabilidad, el correcto funcionamiento y la coherencia con los requisitos establecidos. \\
+
+    \item \textbf{Pruebas con usuarios y evaluación de usabilidad} \\
+    Una vez implementado el prototipo funcional, se llevan a cabo pruebas con usuarios durante un periodo de uso definido. En esta etapa se evalúan aspectos como la facilidad de uso, la comprensión de la interfaz, la eficiencia en la interacción y el nivel de satisfacción del usuario. Asimismo, se recopilan comentarios cualitativos que permiten realizar ajustes antes de la versión final de la aplicación. \\
+
+    \item \textbf{Medición del impacto (NMP-Q antes y después)} \\
+    Para evaluar el impacto de la aplicación sobre la nomofobia, se aplica el cuestionario NMP-Q en dos momentos:
+    \begin{itemize}
+        \item \textit{Fase inicial (pre-test):} antes del uso de la aplicación.
+        \item \textit{Fase final (post-test):} después de un periodo de uso definido.
+    \end{itemize}
+    Los resultados obtenidos permiten analizar los cambios en los niveles de nomofobia y en la adopción de hábitos de autorregulación, mediante la comparación de las mediciones iniciales y finales, con el fin de determinar el efecto de la aplicación móvil en los usuarios. \\
+
+    \item \textbf{Documentación y sistematización} \\
+    Se realiza la documentación detallada de todas las fases del proyecto, incluyendo las decisiones de diseño, los ajustes realizados y el análisis de los resultados obtenidos a partir del cuestionario NMP-Q. Esta documentación sirve como base para la redacción del proyecto de grado. \\
+
+    \item \textbf{Sustentación} \\
+    Finalmente, se presenta el proyecto de grado mediante la sustentación de los resultados obtenidos, las conclusiones alcanzadas y las recomendaciones para futuras mejoras o investigaciones relacionadas.
+\end{enumerate}
+
+\section{Aportes del proyecto}
+
+{\LARGE \textbf{¡IMPORTANTE LLENAR!}}
+
+\section{Estructura del documento}
+
+El presente documento se organiza en cinco capítulos, cada uno de los cuales aborda aspectos específicos del proyecto de investigación. A continuación, se describe brevemente la estructura de cada capítulo:
+
+\begin{itemize}
+    \item \autoref{cap:introduccion}: Presenta la introducción al tema de investigación, el planteamiento del problema, los objetivos del proyecto, la metodología de trabajo y la estructura del documento.
+
+    \item \autoref{cap:rev_literatura}: Revisa la literatura existente y los trabajos relacionados con la nomofobia y las aplicaciones móviles de intervención.
+
+    \item \autoref{cap:diseño_desarrollo}: Describe el diseño y desarrollo de la aplicación móvil, incluyendo los requisitos funcionales y no funcionales, así como la arquitectura del sistema.
+
+    \item \autoref{cap:implementacion}: Detalla la implementación de la aplicación móvil, incluyendo la integración de la retroalimentación háptica y sonora, así como las pruebas realizadas para garantizar su correcto funcionamiento.
+    
+    \item \autoref{cap:validacion_analisis}: Presenta la validación de la aplicación mediante pruebas con usuarios, el análisis de los resultados obtenidos y la evaluación del impacto en los niveles de nomofobia.
+\end{itemize}

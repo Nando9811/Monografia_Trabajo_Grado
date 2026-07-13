@@ -51,12 +51,13 @@
 \usepackage{titlesec}
 \usepackage{pgfgantt}
 \usepackage{fancyhdr}
+\usepackage{etoc}
 
 % ------------------------------------------ %
 % Ajuste de Tabla de Contenidos y Otros
 % ------------------------------------------ %
 \addto\captionsspanish{
-    \renewcommand{\contentsname}{TABLA DE CONTENIDO}
+    \renewcommand{\contentsname}{ÍNDICE GENERAL}
     }
 
 \addto\captionsspanish{
@@ -66,7 +67,7 @@
 \makeatletter
 \renewcommand{\tableofcontents}{
     \begin{center}
-        \Large\bfseries TABLA DE CONTENIDO
+        \Large\bfseries ÍNDICE GENERAL
     \end{center}
     \vspace{1em}
     \@starttoc{toc}
@@ -85,7 +86,7 @@
 
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
-\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 \renewcommand{\thetable}{\arabic{table}}
@@ -147,25 +148,33 @@
 
 \justifying
 \tableofcontents
-\newpage
+
 
 \chapter{Introducción}
+\label{cap:introduccion}
+\input{capitulos/introduccion.tex}
 
 \newpage
 
 \chapter{Revisión de Literatura y Trabajos Relacionados}
+\label{cap:rev_literatura}
+
 
 \newpage
 
 \chapter{Diseño y Desarrollo de la Aplicación Móvil}
+\label{cap:diseño_desarrollo}
 
 \newpage
 
 \chapter{Implementación}
+\label{cap:implementacion}
 
 \newpage
 
 \chapter{Validación y Análisis de Resultados}
+\label{cap:validacion_analisis}
+
 \newpage
 
 \chapter{Conclusiones}
@@ -175,7 +184,7 @@
 % ------------------------------------------ %
 % Bibliografía (BibTeX - IEEE)
 % ------------------------------------------ %
-%\bibliographystyle{IEEEtran}
-%\bibliography{Bibliografia}
+\bibliographystyle{IEEEtran}
+\bibliography{Bibliografia}
 
 \end{document}
