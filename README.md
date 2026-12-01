@@ -11,3 +11,7 @@ En este repositorio se encontrará el código de la monografía en LaTex
 * Se añade el nuevo *"capítulo I: Introducción"* 
 * Se añade la bibliografía, basandose en el anteproyecto
 * Correción de algunas partes del documento
+
+*[V 0.0.3]* Correciones Capítulo I: Introducción
+
+* Se hace correciones de sintaxis mínimas.

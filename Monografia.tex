@@ -74,6 +74,7 @@
 }
 \makeatother
 
+\setlength{\headheight}{14.5pt}
 \fancyhf{}
 \fancyhead[R]{\thepage}
 
@@ -120,6 +121,7 @@
 % ------------------------------------------ %
 \begin{document}
 
+\pagenumbering{roman}
 \input{capitulos/portada.tex}
 
 \newpage
@@ -150,6 +152,8 @@
 \tableofcontents
 
 
+\clearpage
+\pagenumbering{arabic}
 \chapter{Introducción}
 \label{cap:introduccion}
 \input{capitulos/introduccion.tex}
@@ -177,7 +181,9 @@
 
 \newpage
 
-\chapter{Conclusiones}
+\chapter*{Conclusiones}
+\addcontentsline{toc}{chapter}{Conclusiones}
+\markboth{Conclusiones}{Conclusiones}
 
 \newpage
 
