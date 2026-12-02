@@ -72,13 +72,39 @@ latexmk -c
 | Bibliografía | ✅ Configurada |
 | Anexo A — Protocolo del mapeo sistemático (`Anexos.pdf`) | ✅ Primera versión |
 
-> **Extensión objetivo:** entre 90 y 110 páginas. Versión actual: 48 páginas (sin anexos).
+> **Extensión objetivo:** entre 90 y 110 páginas. Versión actual: 49 páginas (sin anexos).
 >
-> **Referencias:** máximo 50 en toda la monografía. Versión actual: 42.
+> **Referencias:** máximo 50 en toda la monografía. Versión actual: 39.
 
 ---
 
 ## Historial de versiones
+
+### V 0.0.7 — Base psicológica del Capítulo 2 y correcciones
+
+#### Nueva sección 2.1.5 — Enfoque conductual y cognitivo-conductual
+
+- **Condicionamiento operante y refuerzo (Skinner, 1953):** el refuerzo intermitente explica la revisión repetida del celular; la app usa refuerzo positivo y nunca resta puntos.
+- **Formación de hábitos (James, 1890; Maltz, 1960; Lally et al., 2010):** James explica el hábito; la cifra de 21 días proviene de Maltz (no de James); la evidencia de Lally muestra una mediana de 66 días (18–254) y que una omisión aislada no interrumpe el hábito. Se usa para justificar las metas graduales y el día de excepción semanal en las rachas.
+- **Terapia cognitivo-conductual (Hofmann et al., 2012; Jebanesy y Vasantha, 2024):** la app retoma el registro conductual, la reflexión sobre el propio comportamiento y la aproximación gradual a la desconexión, sin ser una terapia.
+- La antigua 2.1.5 pasa a ser **2.1.6 Modelos de diseño persuasivo**; la gamificación (2.1.8) se conecta con el refuerzo de Skinner.
+- La tabla de hallazgos → decisiones de diseño gana dos filas (refuerzo positivo y formación de hábitos).
+
+#### Referencias (de 42 a 39)
+
+- Se agregan 5: `Skinner1953`, `James1890`, `Maltz1960`, `Lally2010` y `Hofmann2012`.
+- Se retiran 8 por redundancia: `Billieux2015`, `EXELMANS201693`, `ColderCarras2024`, `Schneider2018`, `Brewster1993`, `Deterding2011`, `Hiniker2016` (MyTime) y `AiniBukhoriBakar2021`. Pasan a `BibliografiaRetirada.bib`.
+- La tabla de trabajos relacionados pasa de 18 a 16 trabajos.
+- **Enlaces:** se corrige el de Yildirim y Correia (2015), que apuntaba a otro artículo (PII correcto: S0747563215001806), y todas las referencias tienen ahora su enlace (las que no lo tenían usan `https://doi.org/<DOI>`).
+
+#### Correcciones pendientes del Capítulo 2
+
+- **E1:** se cita con su título real, *A Nudge-Based Intervention to Reduce Problematic Smartphone Use* (en el texto, en las tablas y en el anexo).
+- **Selección de 24 a 12 estudios:** se justifica como selección intencionada según su utilidad para el diseño, con cuatro criterios (C1–C4), y se reconoce como limitación. En el Anexo A cada referencia no analizada indica su criterio.
+- **Bloqueo:** se aclara que la app no bloquea el dispositivo; solo informa al usuario e invita a hacer una pausa.
+- **Numeración:** tablas y figuras se numeran por capítulo (Tabla 2.1, Figura 2.1).
+- **Término:** el nivel más alto del NMP-Q es «grave» en todo el documento.
+- **Duración del uso de la app:** como aún no está definido cuánto tiempo se usará la app para recoger datos, se retiran las frases que daban por hecho un periodo fijo (introducción, fases 5 y 6 de la metodología, y sección 2.1.5). Ahora se indica que la duración se establecerá en la etapa de validación, y la sección 2.1.5 ya no toma las tres semanas como referencia para el proyecto.
 
 ### V 0.0.6 — Depuración de referencias y anexos independientes
 
