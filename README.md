@@ -18,7 +18,9 @@ Código fuente en **LaTeX** de la monografía del trabajo de grado sobre una apl
 ```text
 Monografia/
 ├── Monografia.tex          # Documento principal (preámbulo y orden de capítulos)
-├── Bibliografia.bib        # Referencias en formato BibTeX (estilo IEEE)
+├── Anexos.tex              # Documento de anexos, independiente de la monografía
+├── Bibliografia.bib        # Referencias citadas (estilo IEEE)
+├── BibliografiaRetirada.bib # Referencias retiradas; no se compila
 ├── capitulos/
 │   ├── portada.tex
 │   ├── subportada.tex
@@ -27,6 +29,10 @@ Monografia/
 │   ├── resumen.tex
 │   ├── introduccion.tex
 │   └── rev_literatura.tex
+├── anexos/
+│   └── anexoA_mapeo.tex    # Anexo A: protocolo del mapeo sistemático
+├── tablas/                 # Una tabla por archivo, incluidas con \input
+├── figuras/                # Figuras en TikZ, incluidas con \input
 └── imagenes/
     └── LogoUniCauca.png
 ```
@@ -37,6 +43,12 @@ Se recomienda usar `latexmk`, que ejecuta automáticamente `pdflatex` y `bibtex`
 
 ```bash
 latexmk -pdf Monografia.tex
+```
+
+Los anexos se compilan por separado y generan `Anexos.pdf`:
+
+```bash
+latexmk -pdf Anexos.tex
 ```
 
 Para eliminar los archivos auxiliares:
@@ -52,16 +64,78 @@ latexmk -c
 | Portada y subportada | ✅ Completo |
 | Agradecimientos, Abstract y Resumen | ⏳ Pendiente |
 | Capítulo 1 — Introducción | ✅ Completo |
-| Capítulo 2 — Revisión de Literatura y Trabajos Relacionados | ⏳ Pendiente |
+| Capítulo 2 — Revisión de Literatura y Trabajos Relacionados | ✅ Primera versión |
 | Capítulo 3 — Diseño y Desarrollo de la Aplicación Móvil | ⏳ Pendiente |
 | Capítulo 4 — Implementación | ⏳ Pendiente |
 | Capítulo 5 — Validación y Análisis de Resultados | ⏳ Pendiente |
 | Conclusiones | ⏳ Pendiente |
 | Bibliografía | ✅ Configurada |
+| Anexo A — Protocolo del mapeo sistemático (`Anexos.pdf`) | ✅ Primera versión |
+
+> **Extensión objetivo:** entre 90 y 110 páginas. Versión actual: 48 páginas (sin anexos).
+>
+> **Referencias:** máximo 50 en toda la monografía. Versión actual: 42.
 
 ---
 
 ## Historial de versiones
+
+### V 0.0.6 — Depuración de referencias y anexos independientes
+
+#### Referencias (de 65 a 42 citadas)
+
+- Se fija un **máximo de 50 referencias** para toda la monografía; se dejan 42 para tener margen en los capítulos 3 a 5.
+- Se retiran 23 citas de menor aporte o redundantes: `MontagWalla2016`, `Lemola2015`, `ELHAI2020105962`, `LEPP2014343`, `Silver2019`, `ijerph17020580`, `Ali31122024`, `Aslani2025`, `King2013`, `RoqueHernandez2022`, `Kheirinejad2023`, `Ru2025`, `VandenAbeele2021`, `Hoggan2008`, `Pielot2014`, `Hamari2014`, `KoYangLee2015` (NUGU), `FoulonneauCalvaryVillain2016` (TILT), `LoechtefeldBoehmerGanev2013` (AppDetox) y los sitios web de Forest, Bienestar digital, Tiempo de uso y one sec.
+- Los sitios web de las aplicaciones comerciales pasan a **notas al pie**, que no cuentan como referencias.
+- La tabla de trabajos relacionados pasa de 21 a 18 trabajos (se quitan NUGU, TILT y AppDetox).
+- `Bibliografia.bib` queda solo con las 42 referencias citadas; las 27 entradas que no se citan (incluidas las que venían del anteproyecto) se mueven a `BibliografiaRetirada.bib`.
+
+#### Anexos como documento independiente
+
+- Se crea `Anexos.tex`, que genera `Anexos.pdf` con portada, índice y su propia lista de referencias.
+- El Anexo A se mueve a `anexos/anexoA_mapeo.tex`; sus tablas siguen en `tablas/`.
+- `Monografia.tex` ya no incluye anexos, y el capítulo 2 remite al «Anexo A, documento de anexos».
+
+### V 0.0.5 — Redacción del Capítulo 2: Revisión de Literatura
+
+#### Capítulo 2 (≈ 24 páginas)
+
+- **2.1 Marco teórico:** uso problemático del smartphone, nomofobia, medición con el NMP-Q, bienestar digital y autorregulación, modelos de cambio de comportamiento (Fogg, *nudges*, *mindfulness*), retroalimentación háptica y sonora, y gamificación.
+- **2.2 Metodología de la revisión:** objetivo y preguntas del mapeo (RQG, RQ1–RQ3), fuentes y resultado de la selección (44 candidatas → 24 incluidas → 12 estudios primarios E1–E12).
+- **2.3 Trabajos relacionados:** agrupados en intervenciones psicoeducativas, monitoreo y autorregulación, persuasión y *nudges*, *mindfulness*, gamificación y contexto educativo.
+- **2.4 Aplicaciones comerciales:** Forest, Bienestar digital (Android), Tiempo de uso (iOS), one sec y Flipd.
+- **2.5 Análisis de resultados del mapeo:** respuesta a RQ1, RQ2 y RQ3 y patrón funcional de intervención.
+- **2.6 Brecha identificada y aporte del proyecto:** relación entre los hallazgos y las decisiones de diseño.
+
+#### Tablas y figuras nuevas
+
+| Archivo | Contenido |
+| :--- | :--- |
+| `tablas/tablaDimensionesNMPQ.tex` | Dimensiones y niveles del NMP-Q |
+| `tablas/tablaTrabajosRelacionados.tex` | Resumen de los trabajos relacionados (amplía la tabla del anteproyecto con E1–E12) |
+| `tablas/tablaAppsComerciales.tex` | Comparación de funcionalidades de las aplicaciones comerciales |
+| `tablas/tablaCategoriasMapeo.tex` | Categorías de intervención del mapeo |
+| `tablas/tablaFrecuenciaMapeo.tex` | Presencia relativa de estrategias y funcionalidades |
+| `tablas/tablaHallazgosDiseno.tex` | Hallazgos de la revisión → decisiones de diseño |
+| `tablas/tablaArticulosCandidatos.tex` | Las 44 referencias candidatas y su decisión (Anexo A) |
+| `tablas/tablaExtraccionEstudios.tex` | Ficha de extracción de E1–E12 (Anexo A) |
+| `figuras/flujoSeleccionMapeo.tex` | Diagrama del proceso de selección de estudios |
+| `figuras/patronIntervencion.tex` | Patrón funcional de intervención en cinco etapas |
+
+#### Anexos
+
+- Se crea el **Anexo A — Protocolo del mapeo sistemático** (`capitulos/anexos.tex`): fuentes y palabras clave, criterios de selección, preguntas de extracción, lista de referencias candidatas y ficha de extracción.
+- Los anexos se ubican después de la bibliografía y se nombran «Anexo» en lugar de «Apéndice».
+
+#### Bibliografía
+
+- Se agregan **38 referencias** (69 en total), verificadas con su DOI: estudios E1–E12, fuentes del marco teórico y sitios oficiales de las aplicaciones comerciales.
+
+#### Ajustes en `Monografia.tex`
+
+- Se cargan las bibliotecas de TikZ `positioning` y `arrows.meta` para las figuras.
+- Se define el tipo de columna `L{ancho}` (texto alineado a la izquierda) para evitar avisos `Underfull` en tablas con columnas angostas.
+- Se agrega `\appendix` con el archivo de anexos.
 
 ### V 0.0.4 — Revisión del Capítulo 1 y ajustes de estructura
 

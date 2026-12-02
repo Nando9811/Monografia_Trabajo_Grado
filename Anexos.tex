@@ -1,0 +1,110 @@
+% ================================================================================================ %
+% Anexos de la monografía de trabajo de grado - FIET Universidad del Cauca
+% Documento independiente: se compila por separado de Monografia.tex
+%   latexmk -pdf Anexos.tex
+% ================================================================================================ %
+
+\documentclass[12pt,letterpaper,oneside]{report}
+
+% ------------------------------------------ %
+% Idioma, codificación y fuente (igual que la monografía)
+% ------------------------------------------ %
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+
+\usepackage[left=3cm, right=3cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{6pt}
+
+% ------------------------------------------ %
+% Paquetes
+% ------------------------------------------ %
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% ------------------------------------------ %
+% Estilo (igual que la monografía)
+% ------------------------------------------ %
+\addto\captionsspanish{
+    \renewcommand{\contentsname}{ÍNDICE DE ANEXOS}
+    \renewcommand{\tablename}{Tabla}
+    \renewcommand{\bibname}{Referencias de los anexos}
+    }
+
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[R]{\thepage}
+}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Las tablas de los anexos se numeran por anexo (Tabla A.1, A.2, ...)
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+
+% ------------------------------------------ %
+% Documento
+% ------------------------------------------ %
+\begin{document}
+
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{2cm}
+
+        {\Huge \textbf{Anexos}}
+
+        \vspace{1cm}
+
+        {\Large Diseño e Implementación de una Aplicación Móvil con Retroalimentación
+        Háptica y Sonora para la Reducción de la Nomofobia en Jóvenes Adultos}
+
+        \vspace{1cm}
+
+        \includegraphics[width=4cm]{imagenes/LogoUniCauca.png}
+
+        \vspace{1.25cm}
+
+        {\large \textbf{
+        Maria Jose Cabrera Pantoja\\
+        Fernando Molina Plaza
+        }}
+
+        \vfill
+
+        {\large \textit{
+        Universidad del Cauca \\
+        Facultad de Ingeniería Electrónica y Telecomunicaciones \\
+        Departamento de Sistemas \\
+        Popayán, Cauca, 2026
+        }}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\appendix
+\renewcommand{\appendixname}{Anexo}
+
+\input{anexos/anexoA_mapeo.tex}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{IEEEtran}
+\bibliography{Bibliografia}
+
+\end{document}

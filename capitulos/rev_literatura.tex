@@ -1,3 +1,217 @@
-En este capítulo se realiza una revisión y descripción de las bases conceptuales que fundamentan la investigación y ejecución del proyecto. Está compuesto por el marco teórico...
+En este capítulo se presentan las bases conceptuales y el estado del arte que fundamentan el proyecto. En primer lugar, se desarrolla el marco teórico, que aborda el uso problemático del smartphone, la nomofobia y su medición, el bienestar digital, los modelos de cambio de comportamiento, la retroalimentación háptica y sonora y la gamificación. Posteriormente, se describe la metodología del mapeo sistemático realizado, se analizan los trabajos relacionados y las aplicaciones comerciales existentes y se presentan los resultados del mapeo. Finalmente, se identifica la brecha que da origen a la propuesta.
 
+\etocsettocdepth{subsection}
 \localtableofcontents
+
+% ================================================================== %
+\section{Marco teórico}
+\label{sec:marcoTeorico}
+% ================================================================== %
+
+\subsection{Uso problemático del smartphone}
+\label{subsec:usoProblematico}
+
+El smartphone se ha consolidado como un dispositivo de uso permanente que integra la comunicación, el acceso a la información, el entretenimiento y las actividades académicas y laborales. Su adopción ha sido especialmente rápida entre las generaciones jóvenes, lo que ha favorecido patrones de uso intensivo y frecuente a lo largo del día. En este contexto, la literatura utiliza el término \textit{uso problemático del smartphone} para describir un patrón de uso excesivo que interfiere con la vida cotidiana y que se acompaña de dificultades para controlar el tiempo dedicado al dispositivo \cite{Billieux2015, ELHAI2017251}.
+
+Diversos autores han descrito este fenómeno con rasgos similares a los de una adicción conductual, tales como la pérdida de control, la preocupación constante por el dispositivo, el malestar cuando no se puede utilizar y la persistencia del uso pese a sus consecuencias negativas \cite{Billieux2015}. Sin embargo, existe un debate sobre la pertinencia de denominarlo \textit{adicción}: Panova y Carbonell \cite{PanovaCarbonell2018} argumentan que la evidencia disponible no es suficiente para equipararlo con las adicciones clínicas y recomiendan el término \textit{uso problemático}, que reconoce las consecuencias negativas sin patologizar conductas que, en muchos casos, forman parte de la vida diaria. En coherencia con esta postura, el presente trabajo adopta la expresión \textit{uso problemático del smartphone} y evita calificarlo como un trastorno clínico.
+
+Las consecuencias asociadas a este patrón de uso han sido documentadas ampliamente. Elhai et al. \cite{ELHAI2017251} identificaron en una revisión sistemática relaciones consistentes entre el uso problemático y los síntomas de ansiedad y depresión. En el ámbito académico, el uso intensivo del teléfono se ha asociado con menor rendimiento, mayor estrés y menor satisfacción con la vida en estudiantes universitarios \cite{SAMAHA2016321}.
+
+El sueño es otra de las dimensiones más afectadas. El uso del teléfono antes de dormir se relaciona con una menor calidad del sueño y mayor fatiga diurna en adultos \cite{EXELMANS201693, Joshi2021}. Esto sugiere que el momento y el contexto del uso son tan relevantes como su duración total.
+
+Un aspecto metodológico importante es la diferencia entre el uso percibido y el uso real. Andrews et al. \cite{Andrews2015} mostraron que las estimaciones autorreportadas difieren de manera significativa del uso registrado de forma objetiva, lo que limita la validez de los estudios basados únicamente en cuestionarios. En la misma línea, Wazulin et al. \cite{Wazulin2025} realizaron un seguimiento de 60 días a 186 personas mediante una aplicación de registro continuo y encontraron que los usuarios con uso problemático no solo pasan más tiempo con el dispositivo, sino que presentan patrones diferenciados por categoría de aplicación y por género: los hombres con uso problemático dedicaban más tiempo a las redes sociales, mientras que las mujeres mostraban un uso intensivo de aplicaciones de comunicación. Estos resultados justifican el uso de mecanismos de monitoreo automático como complemento de los instrumentos de autorreporte.
+
+\subsection{Nomofobia}
+\label{subsec:nomofobia}
+
+El término \textit{nomofobia} proviene de la expresión inglesa \textit{no-mobile-phone phobia} y designa el miedo o la ansiedad que experimenta una persona ante la imposibilidad de utilizar su teléfono móvil o de mantenerse conectada \cite{YildirimCorreia2015}. El fenómeno ha sido conceptualizado como una fobia situacional propia de la era digital, vinculada a la necesidad de disponibilidad permanente.
+
+Yildirim y Correia \cite{YildirimCorreia2015} identificaron, mediante un estudio exploratorio con estudiantes universitarios, cuatro dimensiones que componen la nomofobia: (1) no poder comunicarse, (2) perder la conectividad, (3) no poder acceder a la información y (4) renunciar a la comodidad que ofrece el dispositivo. Esta estructura permitió diferenciar la nomofobia del uso problemático en general: mientras el uso problemático describe un patrón de comportamiento, la nomofobia describe la respuesta emocional ante la ausencia del dispositivo. Ambos constructos se encuentran estrechamente relacionados, y un metaanálisis reciente confirmó correlaciones significativas entre la nomofobia, la ansiedad, la adicción al smartphone y los síntomas de insomnio \cite{healthcare11142066}.
+
+En cuanto a su prevalencia, la revisión de León Mejía \cite{LeonMejia2021} reporta que entre el 30\,\% y el 50\,\% de los jóvenes adultos presentan niveles moderados o graves de nomofobia. Estos datos ubican a los jóvenes adultos universitarios como una población prioritaria para el diseño de intervenciones preventivas, lo que coincide con la población objetivo del presente proyecto.
+
+\subsection{Medición de la nomofobia: el NMP-Q}
+\label{subsec:nmpq}
+
+El instrumento más utilizado para medir la nomofobia es el \textit{Nomophobia Questionnaire} (NMP-Q), desarrollado y validado por Yildirim y Correia \cite{YildirimCorreia2015}. Se trata de un cuestionario de autorreporte compuesto por 20 ítems que se responden en una escala tipo Likert de siete puntos, desde 1 (\textit{totalmente en desacuerdo}) hasta 7 (\textit{totalmente de acuerdo}). Los ítems se agrupan en las cuatro dimensiones descritas en la sección anterior, como se presenta en la Tabla \ref{tab:dimensionesNMPQ}.
+
+\input{tablas/tablaDimensionesNMPQ.tex}
+
+La puntuación total se obtiene sumando los veinte ítems, por lo que varía entre 20 y 140 puntos; a mayor puntuación, mayor nivel de nomofobia. A partir de esta puntuación se establecen los niveles presentados en la Tabla \ref{tab:nivelesNMPQ}. Además de la puntuación total, la suma por dimensión permite identificar qué aspecto de la desconexión genera mayor malestar en cada persona.
+
+El NMP-Q ha sido adaptado y validado en diferentes idiomas y contextos. León Mejía \cite{LeonMejia2021} desarrolló y validó una versión española del instrumento, lo que respalda su uso en población hispanohablante. Por su amplio uso en la literatura, su estructura multidimensional y la disponibilidad de versiones validadas en español, el NMP-Q fue seleccionado como instrumento de medición del proyecto, tanto para la caracterización inicial de la población como para la evaluación antes y después de la intervención. Su adaptación para ser aplicado dentro de la aplicación móvil se describe en el \autoref{cap:diseno_desarrollo}.
+
+\subsection{Bienestar digital y autorregulación}
+\label{subsec:bienestarDigital}
+
+El concepto de \textit{bienestar digital} ha surgido como alternativa a los enfoques centrados exclusivamente en reducir el tiempo de pantalla. En términos generales, se entiende como un estado en el que la persona logra un equilibrio entre los beneficios y los inconvenientes de la conectividad, el cual no depende únicamente de cuánto se usa el dispositivo, sino de cómo, cuándo y con qué propósito se utiliza \cite{MongeRoffarello2026}. Desde esta perspectiva, el objetivo de una intervención no es eliminar el uso del smartphone, sino favorecer un uso consciente y alineado con las metas de la persona.
+
+Monge Roffarello et al. \cite{MongeRoffarello2026} propusieron una taxonomía del bienestar digital a partir de diez años de publicaciones en interacción humano-computador y la organizaron en tres orientaciones de cambio: orientadas al individuo, colectivas y sistémicas. Los autores señalan que la mayoría de las intervenciones se ubican en la orientación individual, es decir, buscan que la propia persona regule su comportamiento mediante herramientas de apoyo. En concordancia, la revisión sistemática rápida de Colder Carras et al. \cite{ColderCarras2024} analizó 33 intervenciones de prevención y promoción del bienestar digital en jóvenes y encontró que el 79\,\% combinaba varias estrategias e incluía un componente educativo; los metaanálisis incluidos reportaron efectos positivos, aunque pequeños, sobre la reducción del tiempo de pantalla.
+
+La \textit{autorregulación} es el proceso mediante el cual una persona observa su propio comportamiento, lo compara con una meta y ajusta sus acciones en consecuencia. En el contexto del smartphone, este proceso se apoya en tres mecanismos principales: el \textit{automonitoreo}, que permite conocer los propios hábitos de uso; el \textit{establecimiento de metas}, que define un criterio de referencia; y la \textit{retroalimentación}, que informa a la persona sobre su progreso. Keller et al. \cite{Keller2021} demostraron que una intervención móvil basada en planificación, metas y autoeficacia reduce el uso problemático del dispositivo. Asimismo, Rahmillah et al. \cite{Rahmillah2023}, tras analizar trece aplicaciones diseñadas para reducir el uso del teléfono, clasificaron sus funcionalidades en siete tipos (seguimiento personal, seguimiento social, establecimiento de metas, bloqueo, gamificación, simplificación y evaluación) y encontraron que el seguimiento personal y las metas son las más frecuentes, mientras que la gamificación y la evaluación son las menos utilizadas.
+
+\subsection{Modelos de cambio de comportamiento}
+\label{subsec:cambioComportamiento}
+
+El diseño de tecnologías orientadas a modificar hábitos se apoya en modelos que explican cómo se produce un comportamiento. El \textit{Modelo de Comportamiento de Fogg} \cite{Fogg2009} plantea que un comportamiento ocurre cuando convergen en el mismo momento tres factores: la \textit{motivación} para realizarlo, la \textit{habilidad} o facilidad para llevarlo a cabo y un \textit{disparador} que lo desencadena. Si alguno de los tres factores está ausente, el comportamiento no ocurre. Fogg distingue tres tipos de disparadores: la \textit{chispa}, que aumenta la motivación; el \textit{facilitador}, que simplifica la acción; y la \textit{señal}, que actúa como recordatorio cuando la motivación y la habilidad ya son suficientes. Este modelo es especialmente útil para el presente proyecto, pues una vibración o un sonido breve pueden funcionar como señales que recuerdan al usuario su meta en el momento oportuno, sin necesidad de bloquear el dispositivo.
+
+Un enfoque complementario es el de los \textit{nudges} o empujones digitales. Schneider et al. \cite{Schneider2018} definen el \textit{digital nudging} como el uso de elementos de diseño de la interfaz para orientar las decisiones de las personas en entornos digitales, preservando su libertad de elección. Un ejemplo representativo es la aplicación \textit{one sec}, que introduce una breve pausa con un mensaje de reflexión antes de abrir las aplicaciones seleccionadas por el usuario. En un experimento de campo con 280 participantes durante seis semanas, esta intervención redujo en un 57\,\% la apertura efectiva de las aplicaciones objetivo, y el componente más influyente fue ofrecer la opción explícita de desistir de abrirlas \cite{Gruning2023}. De forma similar, Olson et al. \cite{Olson2023} propusieron diez pautas conductuales sencillas, como desactivar las notificaciones no esenciales, que redujeron el tiempo de pantalla y el uso problemático frente a un grupo que solo monitoreaba su uso.
+
+Finalmente, la atención plena o \textit{mindfulness} ha sido estudiada como un factor protector frente al uso problemático. Una revisión sistemática sobre el tratamiento de la nomofobia identificó la terapia cognitivo-conductual y el \textit{mindfulness} como las estrategias con mayor respaldo, advirtiendo que los programas de desconexión digital y las aplicaciones de monitoreo suelen tener efectos temporales si no se integran con enfoques conductuales \cite{Jebanesy2024}.
+
+\subsection{Retroalimentación háptica y sonora}
+\label{subsec:retroalimentacion}
+
+La \textit{retroalimentación háptica} corresponde a la información que se transmite a través del sentido del tacto; en los smartphones se implementa principalmente mediante el motor de vibración, que permite generar patrones con diferente duración, intensidad y ritmo. La \textit{retroalimentación sonora}, por su parte, utiliza señales auditivas para comunicar información. Brewster et al. \cite{Brewster1993} mostraron que los \textit{earcons}, mensajes sonoros breves y estructurados, pueden transmitir información de manera eficaz en interfaces de usuario, y que su diseño debe cuidar el timbre, el ritmo y la duración para que sean fácilmente reconocibles.
+
+En el ámbito móvil, la retroalimentación táctil ha demostrado mejorar la interacción con el dispositivo: Brewster et al. \cite{Brewster2007} encontraron que añadir retroalimentación táctil a la escritura en pantallas táctiles reduce los errores y mejora el desempeño. Estos resultados indican que las señales hápticas son percibidas de forma rápida y con baja demanda visual, lo que las hace adecuadas para comunicar información sin que el usuario tenga que mirar la pantalla.
+
+Sin embargo, el canal de las notificaciones debe utilizarse con cautela. Stothart et al. \cite{Stothart2015} demostraron que el simple hecho de recibir una notificación, aun sin atenderla, afecta el desempeño en tareas que requieren atención sostenida. Por su parte, Hampton y Hildebrand \cite{Hampton2025} mostraron que las vibraciones del dispositivo generan una respuesta de recompensa que influye en el comportamiento de los usuarios. Estos hallazgos tienen una doble implicación para el proyecto: por un lado, confirman que las señales hápticas y sonoras tienen un efecto real sobre la atención y la conducta; por otro, exigen que su uso sea moderado, significativo y claramente diferenciable de las notificaciones habituales, para que actúen como un recordatorio de autorregulación y no como un estímulo adicional que refuerce el uso del dispositivo.
+
+\subsection{Gamificación}
+\label{subsec:gamificacion}
+
+La \textit{gamificación} se define como el uso de elementos de diseño de juegos en contextos que no son lúdicos \cite{Deterding2011}. Entre sus elementos más comunes se encuentran los puntos, las insignias, los niveles, los retos, las rachas, las tablas de clasificación y los avatares. Su propósito es aumentar la motivación y el compromiso de las personas con una actividad, aprovechando mecanismos propios de los juegos como la sensación de progreso, el logro y la retroalimentación inmediata.
+
+En el campo de la salud y el bienestar, Johnson et al. \cite{Johnson2016} encontraron que la mayoría de los estudios reportan efectos positivos de la gamificación, especialmente sobre comportamientos concretos, aunque advierten que estos dependen del contexto y que la calidad de la evidencia es heterogénea. En intervenciones digitales de salud mental, uno de los principales problemas es la baja adherencia: por ejemplo, en la plataforma IntelliCare el 24\,\% de los estudiantes utilizó la aplicación una sola vez \cite{Lattie2022}. La gamificación se plantea, por tanto, como un mecanismo para sostener la participación de los usuarios durante el periodo de intervención.
+
+No obstante, su aplicación en el contexto del uso problemático del smartphone presenta un reto particular: las recompensas deben premiar el comportamiento deseado, como cumplir la meta de uso o realizar una pausa, y no el uso de la propia aplicación, pues de lo contrario se reforzaría el comportamiento que se busca reducir. Además, la literatura recomienda mecánicas sencillas y comprensibles, ya que los sistemas complejos aumentan la carga cognitiva y pueden perder su efecto una vez desaparece la novedad.
+
+% ================================================================== %
+\section{Metodología de la revisión: mapeo sistemático}
+\label{sec:metodologiaMapeo}
+% ================================================================== %
+
+Con el fin de identificar el estado del arte de manera estructurada, se realizó un mapeo sistemático de la literatura cuyo objetivo fue identificar, clasificar y analizar las intervenciones tecnológicas propuestas para prevenir, detectar o reducir la nomofobia y el uso problemático del smartphone, con el fin de extraer patrones de diseño que orientaran el desarrollo de la aplicación móvil. El mapeo se guio por la siguiente pregunta general:
+
+\begin{quote}
+    \textbf{RQG:} \textit{¿Qué intervenciones tecnológicas han sido propuestas para prevenir, medir o reducir la nomofobia y el uso problemático del smartphone en adolescentes y jóvenes adultos, y cuáles son sus principales características, beneficios y limitaciones?}
+\end{quote}
+
+A partir de ella se formularon tres preguntas específicas:
+
+\begin{itemize}
+    \item \textbf{RQ1:} ¿Qué tipos de intervenciones tecnológicas (aplicaciones móviles, sistemas de monitoreo, estrategias de autorregulación y retroalimentación háptica, sonora o persuasiva) han sido desarrolladas para abordar la nomofobia o el uso problemático del smartphone?
+    \item \textbf{RQ2:} ¿Qué estrategias, funcionalidades y mecanismos emplean estas soluciones para prevenir, detectar o reducir la nomofobia y favorecer la autorregulación del uso del smartphone?
+    \item \textbf{RQ3:} ¿Cuáles son las principales limitaciones y desafíos reportados en la literatura sobre las soluciones tecnológicas orientadas a la reducción de la nomofobia?
+\end{itemize}
+
+La búsqueda se realizó en bases de datos con cobertura en ingeniería, informática, psicología y ciencias de la salud: Springer Link, ACM Digital Library, ScienceDirect, JMIR, MDPI, Frontiers y Google Scholar; como fuentes complementarias se consultaron Scopus, PsycINFO, PsycArticles, Medline y PsicoDoc. Como resultado se preseleccionaron 44 referencias candidatas, que fueron evaluadas y clasificadas en tres grupos: (1) \textit{incluidas}, correspondientes a estudios que proponen, desarrollan, implementan o evalúan una intervención tecnológica; (2) \textit{excluidas}, que no presentan una intervención tecnológica o se limitan a describir factores asociados; y (3) \textit{revisiones}, conservadas únicamente como apoyo teórico para no contabilizar dos veces la evidencia de estudios primarios. De las 24 referencias incluidas se seleccionaron doce estudios primarios para una extracción detallada de información, identificados como E1 a E12. El proceso se resume en la Figura \ref{fig:flujoSeleccionMapeo}.
+
+\input{figuras/flujoSeleccionMapeo.tex}
+
+Para cada estudio primario se extrajeron la metodología, el tipo de intervención, las tecnologías utilizadas, las estrategias de cambio de comportamiento, las funcionalidades implementadas, la población objetivo, los resultados, las limitaciones y los aportes potenciales al diseño de la aplicación. El protocolo completo, que incluye los criterios de selección, la lista de las 44 referencias candidatas y la ficha de extracción de los estudios primarios, se presenta en el Anexo A, que se entrega como documento independiente de la monografía.
+
+% ================================================================== %
+\section{Trabajos relacionados}
+\label{sec:trabajosRelacionados}
+% ================================================================== %
+
+A continuación se describen los trabajos más relevantes identificados en la revisión, agrupados según el tipo de intervención. Se incluyen tanto los estudios primarios del mapeo sistemático (E1--E12) como los trabajos analizados durante la formulación del anteproyecto.
+
+\subsection{Intervenciones psicoeducativas y conductuales}
+
+Los primeros enfoques para abordar la nomofobia se centraron en intervenciones presenciales orientadas a fortalecer la conciencia sobre el uso del smartphone. Çelik et al. \cite{CelikKucukKulaberoglu2024} evaluaron un programa estructurado para adolescentes que involucró a sus familias y obtuvieron una reducción significativa y sostenida de la nomofobia, lo que evidencia el valor del acompañamiento y la educación digital. De manera similar, Aini et al. \cite{AiniBukhoriBakar2021} analizaron sesiones de \textit{mindfulness} combinadas con desconexión digital voluntaria y reportaron disminuciones en los niveles de nomofobia y ansiedad. Ambos trabajos muestran la efectividad de las estrategias de concienciación, pero dependen de un entorno presencial que dificulta su escalabilidad y su continuidad en la vida diaria.
+
+Con un enfoque intermedio, Olson et al. \cite{Olson2023} (E1) diseñaron una intervención de diez pasos basada en pautas conductuales sencillas que no requiere aplicaciones adicionales. En su segundo estudio, con 70 participantes, la intervención produjo cambios mayores en el tiempo de pantalla, el uso problemático y la calidad del sueño que el simple monitoreo del tiempo de uso, con una reducción cercana a una hora diaria de pantalla y efectos mantenidos durante al menos seis semanas. Este trabajo demuestra la utilidad del Modelo de Fogg para diseñar intervenciones simples y escalables, aunque deja en manos del usuario la aplicación de las pautas, sin acompañamiento en el momento del uso.
+
+\subsection{Aplicaciones de monitoreo y autorregulación}
+
+Un segundo grupo de trabajos se apoya en el registro automático del comportamiento. El \textit{Smartphone Overdependence Management System} (SOMS) \cite{Lee2016} (E10) propone una arquitectura completa compuesta por cuatro sesiones: establecimiento de la línea base, evaluación, monitoreo y análisis con retroalimentación. El sistema utiliza el algoritmo CHAID para clasificar los patrones de uso y fue implementado con 96 participantes, en quienes el grupo con dependencia mostró mayores tiempos de uso en 11 de las 16 categorías de aplicaciones definidas. A partir de esta arquitectura se desarrolló MindsCare \cite{LeeChoi2022} (E7), una aplicación que ofrece monitoreo, límites de uso, estadísticas e intervenciones personalizadas. En un estudio de 13 semanas con 342 participantes, de los cuales 190 completaron la evaluación, se observó una reducción significativa del tiempo promedio de uso en la octava semana, y la usabilidad obtuvo una calificación de 3,61 sobre 5. Estos trabajos constituyen los antecedentes tecnológicos más completos para el proyecto, aunque no miden la nomofobia y presentan una deserción considerable.
+
+En la misma línea, el estudio de Wazulin et al. \cite{Wazulin2025} (E3), descrito en la sección \ref{subsec:usoProblematico}, muestra el potencial del monitoreo continuo para identificar métricas objetivas de riesgo, aunque se trata de un estudio observacional que no implementa una intervención. Otros trabajos combinan el monitoreo con metas personales: \textit{Not Less But Better} \cite{Keller2021} fomenta un uso dirigido a objetivos mediante planificación y autoeficacia; y MyTime \cite{Hiniker2016} permite establecer metas y limitar aplicaciones consideradas improductivas, logrando reducir el uso no deseado sin afectar las actividades valoradas. Finalmente, Girassol \cite{CunhaSouzaSantiago2020} se enfoca en la medición de la nomofobia mediante cuestionarios validados, con buena aceptación, pero sin incorporar mecanismos de regulación.
+
+\subsection{Persuasión, \textit{nudges} y fricción}
+
+Las intervenciones persuasivas buscan modificar el comportamiento en el momento en que ocurre. Keller et al. \cite{Keller2024} (E11) evaluaron una intervención basada en \textit{nudges} que enviaba mensajes de reflexión cuando el usuario llevaba tres minutos en Instagram. Aunque ambos grupos redujeron su uso problemático autorreportado, no se encontraron cambios significativos en el tiempo de uso, y los autores destacan una gran variabilidad entre participantes en la forma en que la intervención funcionó. LocknType \cite{Kim2019} (E12) introduce una tarea obligatoria antes de abrir las aplicaciones consideradas distractoras, de modo que el usuario debe detenerse y reflexionar antes de acceder a ellas.
+
+Un enfoque diferente es el de Scott et al. \cite{Scott2024} (E9), quienes propusieron el modelo BC-TAP (\textit{Behaviour Change with Trigger-Action Programming}), en el que los propios usuarios diseñan reglas automáticas del tipo «si ocurre esto, entonces haz aquello» para apoyar el cambio de un hábito. En un taller participativo con 28 personas, que luego usaron sus intervenciones durante hasta tres semanas, los participantes aumentaron la conciencia sobre su comportamiento, aunque traducir algunas conductas en reglas resultó difícil. Este trabajo resalta la importancia de la personalización y del control del usuario sobre la intervención.
+
+\subsection{\textit{Mindfulness} y salud mental digital}
+
+Las aplicaciones de \textit{mindfulness} constituyen una de las categorías con mayor respaldo empírico. Huberty et al. \cite{Huberty2019} (E6) evaluaron el uso diario de la aplicación Calm en estudiantes universitarios mediante un ensayo controlado aleatorizado y encontraron mejoras significativas en el estrés percibido, el \textit{mindfulness} y la autocompasión, que se mantuvieron en el seguimiento. La revisión de alcance de Novianty et al. \cite{Novianty2025} (E2), que incluyó 10 de 215 registros, identificó en aplicaciones como Headspace y Calm funcionalidades efectivas como la meditación guiada, los ejercicios de respiración y el seguimiento del progreso.
+
+Sin embargo, la efectividad potencial de estas herramientas depende de que las personas las adopten. Lattie et al. \cite{Lattie2022} (E5) implementaron la plataforma de autoayuda IntelliCare en una universidad y encontraron una adopción baja: de 117 participantes registrados, el 24\,\% utilizó la aplicación una sola vez y la mediana de días de uso fue de 14. Este resultado evidencia que la usabilidad y la motivación sostenida son tan importantes como el contenido de la intervención.
+
+\subsection{Gamificación aplicada al bienestar digital}
+
+La gamificación ha sido utilizada para aumentar la adherencia a intervenciones de bienestar. Fish y Saul \cite{FishSaul2019} (E4) evaluaron una aplicación de meditación que incorporaba recompensas por completar las sesiones; los 33 estudiantes del grupo experimental, que realizaron diez sesiones de diez minutos durante 14 días, redujeron significativamente sus síntomas depresivos en comparación con el grupo control. Más cercano al presente proyecto, Brainy \cite{Scibetta2026} (E8) propone una mascota virtual que evoluciona según el comportamiento digital del usuario, de forma que el estado de la mascota refleja la calidad de sus hábitos. Este enfoque, basado en un avatar cuyo estado depende del cumplimiento de metas, es coherente con la estrategia de gamificación adoptada en la aplicación propuesta.
+
+\subsection{Aplicaciones en el contexto educativo}
+
+Finalmente, Neuwirth \cite{Neuwirth2020} evaluó la aplicación Flipd para reducir las distracciones causadas por el teléfono en clases universitarias, con mejoras en la asistencia y la participación de los estudiantes. No obstante, su enfoque se limita al entorno académico y al bloqueo temporal del dispositivo, sin considerar la dimensión emocional del uso problemático.
+
+La Tabla \ref{tab:trabajosRelacionados} resume los trabajos descritos, sus aportes y sus principales limitaciones.
+
+\input{tablas/tablaTrabajosRelacionados.tex}
+
+% ================================================================== %
+\section{Aplicaciones comerciales}
+\label{sec:appsComerciales}
+% ================================================================== %
+
+Además de los trabajos académicos, existen aplicaciones comerciales de amplio uso orientadas a la gestión del tiempo de pantalla. Rahmillah et al. \cite{Rahmillah2023} analizaron trece de estas aplicaciones y encontraron que su efectividad para reducir el uso del teléfono varía de débil a fuerte; los autores concluyen que este tipo de herramientas tiene potencial, pero que se requiere más investigación para evaluar su efectividad de manera rigurosa. A continuación se describen las aplicaciones más representativas.
+
+\textbf{Forest.} Aplicación orientada a la concentración en la que el usuario inicia una sesión de enfoque y, mientras no utiliza el teléfono, crece un árbol virtual; si abandona la sesión para usar otras aplicaciones, el árbol se marchita \footnote{Sitio oficial de Forest: \url{https://www.forestapp.cc/}}. Con el tiempo, el usuario construye un bosque que representa su historial de sesiones completadas. Es el ejemplo comercial más claro de gamificación aplicada al bienestar digital, aunque su uso depende de que la persona inicie voluntariamente cada sesión y no registra el uso general del dispositivo.
+
+\textbf{Bienestar digital (Android).} Conjunto de herramientas integradas en el sistema operativo Android que incluye un panel con el tiempo de uso, el número de desbloqueos y de notificaciones, temporizadores por aplicación, un modo de concentración que pausa las aplicaciones seleccionadas y un modo de descanso que reduce los estímulos del dispositivo a la hora de dormir \footnote{Sitio oficial de Bienestar digital de Google: \url{https://wellbeing.google/}}.
+
+\textbf{Tiempo de uso (iOS).} Herramienta equivalente en los dispositivos de Apple, que ofrece informes de uso, límites por aplicación o categoría y periodos de inactividad programados en los que solo se permiten las aplicaciones autorizadas \footnote{Soporte de Apple, «Usar Tiempo de uso»: \url{https://support.apple.com/es-es/108806}}. Al igual que la herramienta de Android, su enfoque es informativo y restrictivo, y los límites pueden omitirse con facilidad.
+
+\textbf{one sec.} Aplicación basada en fricción que, al intentar abrir una aplicación seleccionada, muestra una pausa con un ejercicio breve de respiración y la opción de no continuar \footnote{Sitio oficial de one sec: \url{https://one-sec.app/}}. Como se describió en la sección \ref{subsec:cambioComportamiento}, su efectividad fue evaluada en un experimento de campo con resultados significativos \cite{Gruning2023}.
+
+\textbf{Flipd.} Aplicación de concentración orientada a estudiantes que permite programar sesiones de enfoque y, en sus versiones evaluadas, bloquear temporalmente el dispositivo durante las clases \cite{Neuwirth2020}.
+
+La Tabla \ref{tab:appsComerciales} compara las funcionalidades de estas aplicaciones con las de la aplicación propuesta.
+
+\input{tablas/tablaAppsComerciales.tex}
+
+Como se observa, las aplicaciones comerciales se concentran en el monitoreo, los límites de uso y el bloqueo o la fricción. Solo Forest incorpora gamificación de forma central, y ninguna utiliza la retroalimentación háptica y sonora como mecanismo de intervención ni mide la nomofobia con un instrumento validado. Adicionalmente, sus resultados no se reportan en términos de cambios en la nomofobia, lo que dificulta valorar su impacto sobre la dimensión emocional de la dependencia del dispositivo.
+
+% ================================================================== %
+\section{Análisis de resultados del mapeo}
+\label{sec:resultadosMapeo}
+% ================================================================== %
+
+\subsection{Tipos de intervención (RQ1)}
+
+Los estudios analizados se agrupan en nueve categorías de intervención tecnológica, presentadas en la Tabla \ref{tab:categoriasMapeo}. La clasificación muestra una evolución de la investigación: los primeros trabajos se centraban en el monitoreo del tiempo de uso, el número de desbloqueos y las aplicaciones utilizadas; posteriormente incorporaron retroalimentación personalizada; y las propuestas más recientes integran varias estrategias, como \textit{mindfulness}, terapia cognitivo-conductual, gamificación, metas y tecnologías persuasivas, e incluso técnicas de inteligencia artificial para detectar patrones de riesgo y personalizar la intervención.
+
+\input{tablas/tablaCategoriasMapeo.tex}
+
+\subsection{Estrategias y funcionalidades (RQ2)}
+
+La Tabla \ref{tab:frecuenciaMapeo} presenta la presencia relativa de las estrategias y funcionalidades identificadas. El automonitoreo y la retroalimentación personalizada son los componentes más recurrentes y constituyen la base funcional de casi todas las soluciones. Sobre esta base se añaden estrategias como el \textit{mindfulness}, la gamificación y el establecimiento de metas, que suelen combinarse dentro de una misma aplicación para aumentar la adherencia. En contraste, la retroalimentación háptica y sonora aparece con una presencia muy baja: aunque varios trabajos emplean notificaciones y recordatorios, estos son predominantemente visuales.
+
+\input{tablas/tablaFrecuenciaMapeo.tex}
+
+Al comparar los estudios se identificó, además, que la mayoría de las intervenciones sigue una secuencia funcional similar, representada en la Figura \ref{fig:patronIntervencion}: la aplicación captura información sobre el comportamiento del usuario, la analiza para detectar patrones de uso problemático o niveles de riesgo, aplica una o varias estrategias de intervención y realiza un seguimiento del progreso que retroalimenta el ciclo. Este patrón aparece de forma recurrente en propuestas como SOMS, MindsCare y BC-TAP.
+
+\input{figuras/patronIntervencion.tex}
+
+\subsection{Limitaciones y desafíos (RQ3)}
+
+El análisis de los estudios permitió identificar las siguientes limitaciones recurrentes:
+
+\begin{itemize}
+    \item \textbf{Integración limitada de estrategias:} ninguna de las soluciones analizadas implementa simultáneamente todas las estrategias identificadas; la mayoría se centra en uno o dos mecanismos.
+    \item \textbf{Seguimientos cortos:} son escasos los estudios con seguimientos superiores a seis meses, por lo que se desconoce la permanencia de los cambios.
+    \item \textbf{Baja adherencia:} varios estudios reportan deserción elevada o uso esporádico de las aplicaciones \cite{LeeChoi2022, Lattie2022}.
+    \item \textbf{Dependencia del autorreporte:} muchas evaluaciones se basan únicamente en cuestionarios, cuyos resultados pueden diferir del uso real \cite{Andrews2015}.
+    \item \textbf{Muestras pequeñas y específicas:} buena parte de las evaluaciones se realizaron con muestras reducidas o poblaciones particulares, lo que limita la generalización \cite{Keller2024}.
+    \item \textbf{Escasa retroalimentación multimodal:} no se encontraron propuestas que utilicen señales hápticas y sonoras como mecanismo principal de intervención.
+    \item \textbf{Poca medición de la nomofobia:} la mayoría de las intervenciones evalúa el tiempo de uso o el uso problemático, pero no la nomofobia con un instrumento validado.
+\end{itemize}
+
+% ================================================================== %
+\section{Brecha identificada y aporte del proyecto}
+\label{sec:brecha}
+% ================================================================== %
+
+La revisión realizada permite concluir que existe un conjunto amplio de intervenciones tecnológicas orientadas al uso problemático del smartphone, con evidencia favorable para el automonitoreo, el establecimiento de metas, el \textit{mindfulness}, las estrategias persuasivas y la gamificación. Sin embargo, se identifican tres vacíos relevantes. En primer lugar, ninguno de los estudios revisados ni de las aplicaciones comerciales analizadas utiliza la retroalimentación háptica y sonora como mecanismo principal de intervención, a pesar de que la evidencia muestra que estas señales captan la atención con baja demanda visual y tienen un efecto sobre el comportamiento. En segundo lugar, la mayoría de las soluciones se basa en una o dos estrategias aisladas, y las que recurren al bloqueo pueden afectar la aceptación de los usuarios. En tercer lugar, pocas intervenciones evalúan su efecto sobre la nomofobia mediante un instrumento validado como el NMP-Q.
+
+A partir de estos vacíos, el proyecto propone una aplicación móvil que integra, en una sola solución, las estrategias con mayor respaldo en la literatura y añade la retroalimentación háptica y sonora como elemento diferenciador. La Tabla \ref{tab:hallazgosDiseno} relaciona los principales hallazgos de la revisión con las decisiones de diseño que se desarrollan en el \autoref{cap:diseno_desarrollo}.
+
+\input{tablas/tablaHallazgosDiseno.tex}
+
+De esta manera, la propuesta se apoya en la evidencia disponible y, al mismo tiempo, aborda un aspecto poco explorado: el uso de señales hápticas y sonoras como recordatorios no restrictivos que favorecen la autorregulación, complementados con una gamificación sencilla que busca sostener la participación de los usuarios y con la medición de la nomofobia antes y después de la intervención.

@@ -44,12 +44,14 @@
 \usepackage{float}
 \usepackage{array}
 \usepackage{longtable}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{caption}
 \usepackage{multirow}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
 \usepackage{pgfgantt}
+\usetikzlibrary{positioning, arrows.meta}
 \usepackage{fancyhdr}
 \usepackage{etoc}
 
@@ -63,6 +65,7 @@
 \addto\captionsspanish{
     \renewcommand{\tablename}{Tabla}
     }
+
     
 \makeatletter
 \renewcommand{\tableofcontents}{

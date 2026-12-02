@@ -1,0 +1,31 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.9cm and 0.8cm,
+        caja/.style={draw, rounded corners=2pt, align=center, text width=5.6cm, minimum height=1.1cm, font=\footnotesize},
+        lateral/.style={draw, rounded corners=2pt, align=center, text width=4.4cm, minimum height=1.1cm, font=\footnotesize, fill=gray!10},
+        etapa/.style={font=\footnotesize\bfseries, rotate=90, anchor=center},
+        flecha/.style={-{Stealth[length=2.2mm]}, thick}
+    ]
+        \node[caja] (bases) {Búsqueda en Springer Link, ACM DL, ScienceDirect, JMIR, MDPI, Frontiers y Google Scholar\\(complementarias: Scopus, PsycINFO, PsycArticles, Medline y PsicoDoc)};
+        \node[caja, below=of bases] (pre) {Referencias candidatas preseleccionadas\\$n = 44$};
+        \node[caja, below=of pre] (eval) {Referencias evaluadas con los criterios de inclusión\\$n = 44$};
+        \node[lateral, right=of eval] (excl) {Excluidas («No»)\\$n = 10$\\(incluye registros repetidos)};
+        \node[caja, below=of eval] (incl) {Referencias incluidas («Sí»)\\$n = 24$};
+        \node[lateral, right=of incl] (rev) {Apoyo teórico («Revisión»)\\$n = 10$};
+        \node[caja, below=of incl] (prim) {Estudios primarios con extracción detallada\\$n = 12$ (E1--E12)};
+
+        \draw[flecha] (bases) -- (pre);
+        \draw[flecha] (pre) -- (eval);
+        \draw[flecha] (eval) -- (excl);
+        \draw[flecha] (eval) -- (incl);
+        \draw[flecha] (eval.east) -- ++(0.4,0) |- (rev.west);
+        \draw[flecha] (incl) -- (prim);
+
+        \node[etapa] at ([xshift=-0.6cm]bases.west) {Identificación};
+        \node[etapa] at ([xshift=-0.6cm]eval.west) {Cribado};
+        \node[etapa] at ([xshift=-0.6cm, yshift=-1.0cm]incl.west) {Inclusión};
+    \end{tikzpicture}
+    \caption{Proceso de selección de estudios del mapeo sistemático.}
+    \label{fig:flujoSeleccionMapeo}
+\end{figure}

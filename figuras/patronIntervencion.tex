@@ -1,0 +1,22 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.55cm,
+        paso/.style={draw, rounded corners=3pt, align=center, text width=2.15cm, minimum height=1.5cm, font=\footnotesize},
+        flecha/.style={-{Stealth[length=2.2mm]}, thick}
+    ]
+        \node[paso, fill=gray!8]  (p1) {\textbf{1.} Captura de información del usuario};
+        \node[paso, fill=gray!14, right=of p1] (p2) {\textbf{2.} Análisis del comportamiento};
+        \node[paso, fill=gray!20, right=of p2] (p3) {\textbf{3.} Detección del nivel de riesgo};
+        \node[paso, fill=gray!26, right=of p3] (p4) {\textbf{4.} Aplicación de estrategias de intervención};
+        \node[paso, fill=gray!32, right=of p4] (p5) {\textbf{5.} Seguimiento y evaluación del progreso};
+
+        \draw[flecha] (p1) -- (p2);
+        \draw[flecha] (p2) -- (p3);
+        \draw[flecha] (p3) -- (p4);
+        \draw[flecha] (p4) -- (p5);
+        \draw[flecha] (p5.south) -- ++(0,-0.6) -| node[pos=0.25, below, font=\footnotesize] {Retroalimentación al usuario y ajuste de la intervención} (p1.south);
+    \end{tikzpicture}
+    \caption{Patrón funcional de intervención identificado en la literatura.}
+    \label{fig:patronIntervencion}
+\end{figure}

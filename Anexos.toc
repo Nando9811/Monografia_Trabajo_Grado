@@ -1,0 +1,7 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {A}Protocolo del mapeo sistemático}{2}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Fuentes y palabras clave}{2}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Criterios de selección}{3}{section.Alph1.2}%
+\contentsline {section}{\numberline {A.3}Referencias candidatas}{4}{section.Alph1.3}%
+\contentsline {section}{\numberline {A.4}Ficha de extracción de los estudios primarios}{7}{section.Alph1.4}%
+\contentsline {chapter}{Referencias de los anexos}{9}{section*.2}%

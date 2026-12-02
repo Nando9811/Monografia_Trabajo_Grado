@@ -1,0 +1,41 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble }{}
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {1}Introducción}{1}{chapter.1}%
+\etoc@startlocaltoc {2}
+\contentsline {section}{\numberline {1.1}Planteamiento del problema}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Pregunta de investigación}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Objetivos}{4}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Objetivo General}{4}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Objetivos Específicos}{4}{subsection.1.3.2}%
+\contentsline {section}{\numberline {1.4}Metodología}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Aportes del proyecto}{6}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Estructura del documento}{7}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Revisión de Literatura y Trabajos Relacionados}{9}{chapter.2}%
+\etoc@startlocaltoc {3}
+\contentsline {section}{\numberline {2.1}Marco teórico}{10}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Uso problemático del smartphone}{10}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Nomofobia}{11}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Medición de la nomofobia: el NMP-Q}{12}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Bienestar digital y autorregulación}{13}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}Modelos de cambio de comportamiento}{14}{subsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.1.6}Retroalimentación háptica y sonora}{15}{subsection.2.1.6}%
+\contentsline {subsection}{\numberline {2.1.7}Gamificación}{16}{subsection.2.1.7}%
+\contentsline {section}{\numberline {2.2}Metodología de la revisión: mapeo sistemático}{16}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Trabajos relacionados}{18}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Intervenciones psicoeducativas y conductuales}{19}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Aplicaciones de monitoreo y autorregulación}{19}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Persuasión, \textit {nudges} y fricción}{20}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}\textit {Mindfulness} y salud mental digital}{20}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}Gamificación aplicada al bienestar digital}{21}{subsection.2.3.5}%
+\contentsline {subsection}{\numberline {2.3.6}Aplicaciones en el contexto educativo}{21}{subsection.2.3.6}%
+\contentsline {section}{\numberline {2.4}Aplicaciones comerciales}{25}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Análisis de resultados del mapeo}{27}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Tipos de intervención (RQ1)}{27}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Estrategias y funcionalidades (RQ2)}{28}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Limitaciones y desafíos (RQ3)}{29}{subsection.2.5.3}%
+\contentsline {section}{\numberline {2.6}Brecha identificada y aporte del proyecto}{30}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Diseño y Desarrollo de la Aplicación Móvil}{32}{chapter.3}%
+\contentsline {chapter}{\numberline {4}Implementación}{33}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Validación y Análisis de Resultados}{34}{chapter.5}%
+\contentsline {chapter}{Conclusiones}{35}{chapter*.9}%
+\contentsline {chapter}{Bibliograf\'{\i }a}{36}{section*.10}%
