@@ -1,0 +1,19 @@
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.2}
+    \caption{Estado de ánimo de la mascota según el uso del día.}
+    \label{tab:mascota}
+    \begin{tabular}{L{2.8cm} L{9.6cm}}
+        \hline
+        \textbf{Ánimo} & \textbf{Condición} \\ \hline
+        Feliz & El uso es menor al 80 \% del límite \\ \hline
+        Normal & El uso alcanza el 80 \% del límite y faltan más de 30 minutos \\ \hline
+        Preocupado & Faltan 30 minutos o menos para el límite \\ \hline
+        Triste & El uso llegó al límite o lo superó \\ \hline
+        Confundido & No hay datos de uso disponibles \\ \hline
+    \end{tabular}
+
+    \vspace{0.3em}
+    {\scriptsize \textit{Nota:} si faltan 30 minutos o menos, este estado tiene prioridad sobre los dos primeros.\par}
+\end{table}

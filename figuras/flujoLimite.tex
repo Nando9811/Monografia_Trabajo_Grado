@@ -1,0 +1,20 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        p/.style={draw, rounded corners=3pt, align=center, text width=3.7cm, minimum height=1.15cm, font=\footnotesize, fill=gray!10},
+        d/.style={draw, diamond, aspect=2.3, align=center, inner sep=1pt, text width=2.5cm, font=\footnotesize},
+        flecha/.style={-{Stealth[length=2.2mm]}, thick}, et/.style={font=\scriptsize}]
+        \node[p] (a) at (0,0) {Leer el uso acumulado del día};
+        \node[d] (b) at (0,-2.4) {¿Cruzó un umbral?};
+        \node[d] (c) at (0,-5.4) {¿Ya se avisó hoy?};
+        \node[p] (e) at (6.2,-5.4) {Emitir vibración, sonido y mensaje según los ajustes};
+        \node[p] (f) at (6.2,-2.4) {Registrar el aviso y el uso en los 15 minutos siguientes};
+        \node[p] (g) at (6.2,0) {Esperar la siguiente revisión};
+        \draw[flecha] (a) -- (b); \draw[flecha] (b) -- node[et,right]{Sí} (c);
+        \draw[flecha] (c) -- node[et,above]{No} (e); \draw[flecha] (e) -- (f); \draw[flecha] (f) -- (g); \draw[flecha] (g) -- (a);
+        \draw[flecha] (b.east) -- node[et,above,pos=0.55]{No} ++(1.3,0) |- ([yshift=-0.25cm]g.west);
+        \draw[flecha] (c.west) -- ++(-1.2,0) node[et,above,pos=0.5]{Sí} |- (a.west);
+    \end{tikzpicture}
+    \caption{Flujo de los avisos del límite diario.}
+    \label{fig:flujoLimite}
+\end{figure}

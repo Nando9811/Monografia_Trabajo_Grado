@@ -1,0 +1,16 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            xbar, width=9cm, height=8cm, bar width=0.38cm,
+            xmin=0, xmax=22, xlabel={Participantes que la consideran útil},
+            symbolic y coords={Estadísticas visuales de uso,Comparación social opcional,Modo enfoque,Mensajes motivacionales,Bloqueo temporal de aplicaciones,Actividades alternativas,Retos o gamificación,Recordatorios de tiempo de uso},
+            ytick=data, enlarge y limits=0.08, axis lines*=left, xmajorgrids, grid style={gray!25},
+            nodes near coords, every node near coord/.append style={font=\footnotesize, text=black},
+            tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+            \addplot[fill=gray!55, draw=black] coordinates {(9,Estadísticas visuales de uso) (10,Comparación social opcional) (11,Modo enfoque) (11,Mensajes motivacionales) (12,Bloqueo temporal de aplicaciones) (13,Actividades alternativas) (14,Retos o gamificación) (18,Recordatorios de tiempo de uso)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Estrategias que los participantes consideran útiles ($n = 22$, respuesta múltiple).}
+    \label{fig:estrategiasEncuesta2}
+\end{figure}

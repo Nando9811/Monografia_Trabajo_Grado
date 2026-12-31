@@ -1,0 +1,239 @@
+En este capítulo se describe el diseño de Equilibria, la aplicación móvil propuesta para apoyar la autorregulación del uso del smartphone y la reducción de la nomofobia. Se presentan el análisis de los usuarios, los requisitos que se derivaron de él, el diseño de la intervención, los prototipos y la arquitectura del sistema. Los detalles de programación y las pruebas se presentan en el \autoref{cap:implementacion}.
+
+\etocsettocdepth{subsection}
+\localtableofcontents
+
+% ================================================================== %
+\section{Enfoque de diseño}
+\label{sec:enfoqueDiseno}
+% ================================================================== %
+
+El diseño siguió el enfoque de Diseño Centrado en el Usuario, que organiza el trabajo en actividades iterativas: comprender el contexto de uso, especificar los requisitos de los usuarios, producir soluciones de diseño y evaluarlas frente a esos requisitos \cite{ISO9241210}. Este capítulo corresponde a las tres primeras fases de la metodología descrita en el \autoref{cap:introduccion} y a la arquitectura que les da soporte.
+
+La información provino de tres fuentes: una primera encuesta que midió la nomofobia con el NMP-Q, una segunda encuesta sobre hábitos de uso y preferencias de diseño, y los hallazgos de la revisión de literatura (Tabla \ref{tab:hallazgosDiseno}). El diseño no fue lineal. Las historias de usuario, los prototipos y las reglas de la intervención se revisaron varias veces a medida que se construía la aplicación. Por ello, cuando una decisión cambió, el capítulo describe la que quedó vigente en la versión 0.17.0 y señala qué se modificó.
+
+% ================================================================== %
+\section{Análisis del usuario y del contexto}
+\label{sec:analisisUsuario}
+% ================================================================== %
+
+\subsection{Primera encuesta: niveles de nomofobia}
+\label{subsec:encuesta1}
+
+La primera encuesta aplicó el NMP-Q en línea a jóvenes de 18 a 26 años, junto con preguntas sobre edad, sexo, zona residencial, escolaridad y sistema operativo del smartphone. Se recibieron 104 respuestas. Una persona no autorizó el tratamiento de sus datos y su respuesta se excluyó, por lo que el análisis se realizó con 103 participantes. La Tabla \ref{tab:muestraEncuesta1} describe la muestra.
+
+\input{tablas/tablaMuestraEncuesta1.tex}
+
+Casi todos los participantes presentaron algún grado de nomofobia. Como muestra la Figura \ref{fig:nivelesEncuesta1}, el nivel moderado fue el más frecuente, y el 61,2\,\% de la muestra se ubicó en los niveles moderado o grave. La puntuación total promedio fue de 67,7 puntos ($DE = 24{,}5$), con valores entre 20 y 130.
+
+\input{figuras/nivelesEncuesta1.tex}
+
+La Tabla \ref{tab:dimensionesEncuesta1} presenta los resultados por dimensión. \textit{No poder comunicarse} obtuvo la suma más alta, pero también es la dimensión con más ítems. Al comparar la media por ítem, la dimensión con mayor puntuación fue \textit{no poder acceder a la información} (4,04), seguida de \textit{no poder comunicarse} (3,53), y \textit{perder la conectividad} fue la más baja (2,70). El malestar se concentra, por tanto, en perder el acceso a la información y el contacto con personas cercanas, más que en alejarse de las redes sociales. La consistencia interna del cuestionario completo fue alta ($\alpha = 0{,}94$).
+
+\input{tablas/tablaDimensionesEncuesta1.tex}
+
+No se encontraron diferencias estadísticamente significativas en el puntaje total según el sexo (mujeres: $M = 71{,}7$; hombres: $M = 64{,}4$; $U = 1073$; $p = 0{,}132$) ni según la zona residencial ($U = 436{,}5$; $p = 0{,}755$). La edad tampoco se relacionó de forma significativa con el puntaje (Spearman, $\rho = -0{,}13$; $p = 0{,}20$). Estos resultados deben leerse con cautela, porque el muestreo fue por conveniencia y el grupo rural solo incluyó a diez personas.
+
+Para el diseño se tomaron tres conclusiones. La primera es que la aplicación debía dirigirse a toda la población de 18 a 26 años, sin variantes por sexo o procedencia. La segunda es que no debía cortar el acceso a la información ni la comunicación, pues son los aspectos que generan mayor malestar; esto respalda un enfoque sin bloqueos. La tercera es que el desarrollo podía iniciar en Android, sistema que utiliza el 77,7\,\% de los encuestados.
+
+\subsection{Segunda encuesta: hábitos y preferencias}
+\label{subsec:encuesta2}
+
+La segunda encuesta profundizó en los hábitos de uso y en lo que los usuarios esperan de una aplicación de este tipo. Participaron 22 estudiantes de 18 a 26 años, 11 mujeres y 11 hombres, en su mayoría de pregrado (18). Por el tamaño de la muestra, sus resultados se usan para orientar el diseño y no para generalizar a la población.
+
+\input{tablas/tablaHabitosEncuesta2.tex}
+
+La Tabla \ref{tab:habitosEncuesta2} muestra que el teléfono acompaña los momentos de descanso y de clase. También indica que la mayoría reconoce el problema: 15 de los 22 participantes ya habían intentado reducir su uso. Las estrategias que mencionaron como más útiles fueron las que sustituyen el uso por otra actividad, mientras que los límites y temporizadores del teléfono resultaron fáciles de ignorar. Esta observación motivó que la aplicación, además de avisar, propusiera actividades concretas fuera de la pantalla.
+
+\input{figuras/estrategiasEncuesta2.tex}
+
+En la Figura \ref{fig:estrategiasEncuesta2} se observa que los recordatorios de tiempo de uso, la gamificación y las actividades alternativas fueron las estrategias mejor valoradas. La preferencia entre una aplicación motivacional y una restrictiva estuvo casi dividida (12 frente a 10). Se eligió el enfoque motivacional por esta ligera preferencia y por la evidencia de la revisión, según la cual las estrategias restrictivas pueden afectar la aceptación. La Tabla \ref{tab:preferenciasDiseno} resume cómo las preferencias sobre señales, privacidad y control se tradujeron en decisiones de diseño.
+
+\input{tablas/tablaPreferenciasDiseno.tex}
+
+\subsection{Perfiles de usuario}
+\label{subsec:perfilesUsuario}
+
+A partir de la segunda encuesta se agrupó a los participantes según su tiempo de uso, la frecuencia con que revisan el teléfono, el momento principal de uso y la dependencia que declaran. Se obtuvieron cinco perfiles, que se presentan en la Tabla \ref{tab:perfilesUsuario}. La clasificación es exploratoria: se realizó por criterio de los autores y su propósito es guiar el diseño.
+
+\input{tablas/tablaPerfilesUsuario.tex}
+
+Los perfiles muestran que el tiempo de uso no basta para describir la relación con el teléfono. El perfil G5 usa el dispositivo más de ocho horas al día y declara una dependencia baja, mientras que algunas personas del perfil G1 lo usan entre dos y cuatro horas y declaran una dependencia alta. De aquí surgieron dos decisiones: medir la nomofobia con el NMP-Q además del tiempo de uso, y calcular el límite a partir del uso de cada persona, en lugar de fijar un valor igual para todos.
+
+% ================================================================== %
+\section{Requisitos}
+\label{sec:requisitos}
+% ================================================================== %
+
+\subsection{Historias de usuario}
+\label{subsec:historiasUsuario}
+
+Las necesidades identificadas se expresaron como historias de usuario. Una primera versión reunió 11 historias en cinco épicas, centradas en el monitoreo, la intervención adaptativa y la gestión de notificaciones. Al revisar los prototipos se elaboró una segunda versión con 17 historias en seis épicas, que añadió el acceso con cuenta, la mascota virtual y la evaluación con el NMP-Q. La Tabla \ref{tab:historiasUsuario} presenta esta segunda versión, que es la que guio el desarrollo.
+
+\input{tablas/tablaHistoriasUsuario.tex}
+
+\subsection{Requisitos funcionales y no funcionales}
+\label{subsec:requisitosFuncionales}
+
+Los requisitos funcionales se definieron junto con la primera versión de las historias. La Tabla \ref{tab:requisitosFuncionales} los relaciona con las historias vigentes e indica hasta dónde se cubren en la versión 0.17.0 de la aplicación.
+
+\input{tablas/tablaRequisitosFuncionales.tex}
+
+De los 13 requisitos, 8 se cubren por completo, 4 de forma parcial y uno no se incluyó. Los parciales comparten una causa: el diseño inicial preveía que el sistema aprendiera el patrón habitual de cada persona y cambiara por sí solo el tipo de intervención. Esta versión utiliza en su lugar reglas fijas basadas en un límite personal, que son más fáciles de explicar al usuario y de analizar en el estudio. El requisito RF10, sobre la gestión de notificaciones de otras aplicaciones, quedó fuera del alcance a pesar de que 21 de los 22 encuestados desea distinguir los avisos urgentes de los que no lo son. Atenderlo exigiría leer las notificaciones de otras aplicaciones, un permiso especialmente sensible, por lo que se plantea como trabajo futuro.
+
+Los requisitos no funcionales y la forma en que se atienden se resumen en la Tabla \ref{tab:requisitosNoFuncionales}.
+
+\input{tablas/tablaRequisitosNoFuncionales.tex}
+
+% ================================================================== %
+\section{Diseño de la intervención}
+\label{sec:disenoIntervencion}
+% ================================================================== %
+
+\subsection{Ciclo de intervención}
+\label{subsec:cicloIntervencion}
+
+La intervención sigue el patrón identificado en la revisión de literatura (Figura \ref{fig:patronIntervencion}) y lo adapta a un enfoque no restrictivo. La Figura \ref{fig:cicloIntervencion} muestra el ciclo resultante.
+
+\input{figuras/cicloIntervencion.tex}
+
+La aplicación observa el uso del día, lo compara con el límite de la persona y emite una señal cuando se acerca a él. A partir de ese momento la decisión es del usuario: puede hacer una pausa, realizar una actividad o seguir usando el teléfono. En términos del Modelo de Fogg, la vibración y el sonido actúan como \textit{señal}, y las actividades breves mantienen alta la \textit{habilidad}, pues requieren poco tiempo y esfuerzo. La consecuencia positiva llega después, mediante puntos y el ánimo de la mascota, de acuerdo con el refuerzo descrito en la sección \ref{subsec:enfoqueConductual}.
+
+\subsection{Reglas de intervención}
+\label{subsec:reglasIntervencion}
+
+La Tabla \ref{tab:avisos} presenta los avisos de la aplicación. Tres de ellos dependen del límite diario y los demás acompañan el uso continuo o los horarios que elige la persona.
+
+\input{tablas/tablaAvisos.tex}
+
+El flujo de los avisos del límite se representa en la Figura \ref{fig:flujoLimite}. Cada umbral avisa una sola vez al día para evitar la acumulación de notificaciones, uno de los estímulos que más rechazo generó en la segunda encuesta. El descanso visual aplica la regla 20-20-20: cada 20 minutos de uso seguido, mirar durante 20 segundos un punto a unos 6 metros de distancia (20 pies).
+
+\input{figuras/flujoLimite.tex}
+
+\subsection{Señales hápticas y sonoras}
+\label{subsec:disenoSenales}
+
+Las señales son el elemento diferenciador de la propuesta. Cada una combina hasta tres canales: vibración, sonido y un mensaje breve de la mascota. Se diseñaron con cuatro criterios:
+
+\begin{itemize}
+    \item \textbf{Brevedad:} cada toque de vibración dura menos de 0,3 segundos y los sonidos son cortos, porque los participantes asociaron la vibración corta con calma y rechazaron los sonidos fuertes y las vibraciones largas.
+    \item \textbf{Identidad:} la aplicación tiene sonidos propios, asociados a la mascota, para que la persona distinga la señal de una notificación común sin mirar la pantalla.
+    \item \textbf{Control:} el usuario ajusta o apaga cada canal por separado.
+    \item \textbf{Moderación:} las señales se limitan a los momentos definidos en la Tabla \ref{tab:avisos}, para que no se conviertan en un estímulo más que invite a tomar el teléfono.
+\end{itemize}
+
+\input{tablas/tablaSenales.tex}
+
+La Tabla \ref{tab:senales} resume las opciones disponibles. El valor inicial es de dos toques de intensidad media; quien prefiera una vibración única, como la mayoría de los encuestados, puede seleccionarla. La aplicación registra cuándo se emitió cada aviso, si sonó o vibró y cuántos minutos se usaron otras aplicaciones en los 15 minutos siguientes. Con estos datos se podrá analizar la respuesta de los participantes a las señales.
+
+\subsection{Límite diario y reducción progresiva}
+\label{subsec:disenoReduccion}
+
+El usuario fija un límite diario de uso, que puede cambiar cuando lo desee. Los cambios rigen desde el día siguiente, de modo que el límite no pueda ampliarse justo cuando está por cumplirse. Al terminar el NMP-Q inicial, la aplicación calcula la línea base como el promedio de uso de los últimos siete días con registros y sugiere un límite según el nivel de nomofobia (Tabla \ref{tab:reduccion}). La persona puede aceptarlo, ajustarlo o rechazarlo.
+
+\input{tablas/tablaReduccion.tex}
+
+La reducción continúa con un reto semanal, que consiste en cumplir el límite al menos cinco de los siete días. Si lo supera, la aplicación propone bajarlo un 5\,\%, sin descender de una hora ni del 70\,\% de la línea base. Si no lo supera, el límite se mantiene. De esta manera, la dificultad solo aumenta cuando la persona ha mostrado que puede cumplir la meta anterior y está de acuerdo con el cambio. Los porcentajes de reducción son decisiones de diseño de los autores y no valores validados clínicamente.
+
+\subsection{Pausas y actividades}
+\label{subsec:disenoActividades}
+
+La aplicación ofrece cuatro tipos de actividad para sustituir el uso del teléfono:
+
+\begin{itemize}
+    \item \textbf{Pausas saludables:} descansos de 1 a 10 minutos con temporizador.
+    \item \textbf{Respiración guiada:} cinco ciclos de inhalar (4~s), sostener (2~s) y exhalar (6~s), un minuto en total, con sonido de fondo opcional.
+    \item \textbf{Tareas diarias:} cinco tareas por día (dos fáciles, dos medias y una difícil) tomadas de un catálogo de 75.
+    \item \textbf{\textit{Mindfulness} en movimiento:} 100 ejercicios físicos ligeros realizados con atención plena.
+\end{itemize}
+
+\input{tablas/tablaCatalogoResumen.tex}
+
+Las tareas diarias provienen de un banco inicial de 150 actividades elaborado por los autores, del cual se seleccionaron 75 para la aplicación (Tabla \ref{tab:catalogoResumen}). Se organizan en \textit{mindfulness} y habilidades blandas, y su dificultad depende de la duración, el número de pasos y el contexto. Son adaptaciones de prácticas descritas en la literatura y no intervenciones validadas una por una; el catálogo completo y su fundamentación se presentan en el Anexo C. Todas son voluntarias y cada tarea puede cambiarse una vez por otra de la misma dificultad.
+
+\subsection{Gamificación}
+\label{subsec:disenoGamificacion}
+
+La gamificación busca sostener la participación sin aumentar el tiempo en pantalla. Por ello, los puntos premian acciones realizadas fuera del teléfono y el cumplimiento del límite, no el tiempo dentro de la aplicación. La Tabla \ref{tab:puntos} presenta los valores.
+
+\input{tablas/tablaPuntos.tex}
+
+\textbf{Mascota.} El centro de la gamificación es una mascota virtual cuyo ánimo refleja el uso del día (Tabla \ref{tab:mascota}). En los prototipos fue un gato llamado Michi; en la aplicación la mascota principal es un erizo, y el gato y el perro se desbloquean con dos insignias. La mascota no enferma ni se pierde: puede estar triste un día y comenzar bien el siguiente, para informar sin generar culpa.
+
+\input{tablas/tablaMascota.tex}
+
+\textbf{Niveles, insignias y tienda.} Los puntos acumulados determinan uno de ocho niveles, desde \textit{Principiante} (0 puntos) hasta \textit{Maestro zen} (1000 puntos). También hay 14 insignias por logros concretos, como completar la primera actividad, no usar el teléfono de madrugada o superar el reto semanal. Los puntos nunca se retiran como castigo. El usuario puede gastarlos en accesorios para la mascota, y hacerlo no reduce su nivel.
+
+\textbf{Racha.} Un día cuenta para la racha si se completó al menos una actividad. Se perdona un día fallado por semana, decisión que se apoya en la evidencia de que omitir una conducta en una ocasión no interrumpe la formación de un hábito \cite{Lally2010}.
+
+\subsection{El NMP-Q dentro de la aplicación}
+\label{subsec:disenoNMPQ}
+
+El NMP-Q se aplica completo, con sus 20 ítems y la escala original de 1 a 7, para conservar la comparación entre ambas mediciones. Los ítems se presentan en cuatro pantallas, una por dimensión, y toma de 3 a 4 minutos responderlos. La edad y el programa se toman de los datos iniciales para no repetir preguntas. Los ítems utilizados se incluyen en el Anexo D.
+
+El cuestionario inicial es obligatorio antes de usar la aplicación, y el final se habilita 14 días después. La diferencia entre ambos se interpreta con el índice de cambio fiable de Jacobson y Truax \cite{JacobsonTruax1991}, que estima cuánto debe variar un puntaje para que el cambio no se explique por el error de medición. Con los datos de la primera encuesta ($DE = 24{,}5$; $\alpha = 0{,}94$) el umbral es de 16 puntos, valor que se recalculará con la muestra del estudio.
+
+El participante no ve su puntaje ni su nivel. Se decidió así porque el resultado es información para el equipo investigador y no constituye un diagnóstico; mostrarlo, además, podría influir en las respuestas del cuestionario final.
+
+% ================================================================== %
+\section{Prototipado y experiencia de usuario}
+\label{sec:prototipado}
+% ================================================================== %
+
+Los prototipos permitieron revisar la navegación y el contenido antes de programar. La Tabla \ref{tab:prototipos} resume su evolución.
+
+\input{tablas/tablaPrototipos.tex}
+
+Las primeras láminas (Figura \ref{fig:prototiposLaminas}) representaron los módulos derivados de las 11 historias iniciales. En ellas aún aparecen límites por aplicación y recomendaciones adaptativas, que después se simplificaron. Los valores y nombres que muestran son ficticios.
+
+\input{figuras/prototiposLaminas.tex}
+
+Los prototipos interactivos permitieron recorrer la aplicación en un navegador. La versión 8 (Figura \ref{fig:prototipoV8}) definió las cinco secciones que conserva la aplicación: \textit{Inicio}, \textit{Monitoreo}, \textit{Objetivos}, \textit{Progreso} y \textit{Perfil}. También incluyó un panel para simular situaciones como un permiso denegado, la falta de datos o un error de conexión, lo que ayudó a definir los mensajes de cada caso.
+
+\input{figuras/prototipoV8.tex}
+
+La interfaz sigue cuatro pautas: una barra inferior fija para llegar a cualquier sección con un toque; textos cortos y en segunda persona; la mascota como resumen del día, para que el estado se entienda de un vistazo; y una distinción clara entre «sin datos» y «cero minutos», para no mostrar información engañosa.
+
+% ================================================================== %
+\section{Arquitectura del sistema}
+\label{sec:arquitectura}
+% ================================================================== %
+
+\subsection{Vista general}
+\label{subsec:vistaGeneral}
+
+La arquitectura se documentó con los primeros niveles del modelo C4\footnote{Modelo C4 para describir arquitecturas de software: \url{https://c4model.com/}}, que describe un sistema desde su entorno hacia sus partes internas. La Figura \ref{fig:arquitecturaContexto} presenta el contexto. El diseño inicial contemplaba un servidor propio; se reemplazó por servicios en la nube de Firebase, que cubren la autenticación y el almacenamiento sin necesidad de mantener un servidor.
+
+\input{figuras/arquitecturaContexto.tex}
+
+El cálculo del uso se realiza en el teléfono a partir de las estadísticas que registra Android. La nube almacena el progreso, los cuestionarios y los resúmenes que requiere el estudio. Esta separación permite que los avisos funcionen sin conexión y reduce los datos personales que se transmiten.
+
+\subsection{Capas de la aplicación}
+\label{subsec:capas}
+
+Internamente, la aplicación se divide en tres capas y tres módulos de apoyo (Figura \ref{fig:arquitecturaCapas}). La capa de dominio contiene las reglas descritas en la sección \ref{sec:disenoIntervencion} y no depende de Android ni de Firebase. Así, una regla como el tope de puntos o el cálculo del límite puede revisarse o modificarse sin afectar las pantallas ni el almacenamiento.
+
+\input{figuras/arquitecturaCapas.tex}
+
+\subsection{Datos y privacidad}
+\label{subsec:datosPrivacidad}
+
+La Tabla \ref{tab:modeloDatos} resume la información que se guarda de cada participante. El uso diario se envía dos veces al día, cerca del mediodía y de la medianoche, porque Android solo conserva los eventos detallados durante unos días.
+
+\input{tablas/tablaModeloDatos.tex}
+
+La privacidad se consideró desde el diseño, por la importancia que le dieron los encuestados y por la naturaleza de los datos:
+
+\begin{itemize}
+    \item \textbf{Consentimiento informado:} se presenta antes de iniciar sesión y explica qué se recoge, para qué y durante cuánto tiempo. Sin aceptarlo no es posible usar la aplicación.
+    \item \textbf{Minimización:} los nombres de las aplicaciones usadas, las notas personales, los contactos y la ubicación no salen del teléfono. Solo se envían minutos por tipo de aplicación, como redes sociales o mensajería.
+    \item \textbf{Retiro:} el participante puede abandonar el estudio desde su perfil y solicitar el borrado de todos sus datos.
+    \item \textbf{Acceso y conservación:} solo el equipo investigador consulta los datos, que se eliminarán después de la sustentación.
+\end{itemize}
+
+% ================================================================== %
+\section{Síntesis del capítulo}
+\label{sec:sintesisDiseno}
+% ================================================================== %
+
+El análisis de los usuarios mostró una nomofobia frecuente, asociada sobre todo al acceso a la información y al contacto con otras personas, y una preferencia por señales discretas y personalizables. Con esa base se diseñó una intervención que avisa sin bloquear, propone actividades breves y ajusta el límite de forma gradual con el acuerdo de la persona. Las señales hápticas y sonoras son el medio principal de esa intervención, y la gamificación ayuda a sostenerla. El \autoref{cap:implementacion} describe cómo se construyó la aplicación a partir de este diseño.

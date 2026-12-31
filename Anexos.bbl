@@ -7,7 +7,8 @@
 \providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
 \providecommand{\BIBentryALTinterwordstretchfactor}{4}
 \providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
-\BIBentryALTinterwordstretchfactor\fontdimen3\font minus \fontdimen4\font\relax}
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
 \providecommand{\BIBforeignlanguage}[2]{{%
 \expandafter\ifx\csname l@#1\endcsname\relax
 \typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
@@ -22,62 +23,172 @@
 
 \bibitem{Olson2023}
 \BIBentryALTinterwordspacing
-J.~A. Olson, D.~A. Sandra, D.~Chmoulevitch, A.~Raz, and S.~P.~L. Veissi{\`e}re, ``A nudge-based intervention to reduce problematic smartphone use: Randomised controlled trial,'' \emph{International Journal of Mental Health and Addiction}, vol.~21, no.~6, pp. 3842--3864, 2023. [Online]. Available: \url{https://doi.org/10.1007/s11469-022-00826-w}
+J.~A. Olson, D.~A. Sandra, D.~Chmoulevitch, A.~Raz, and S.~P.~L. Veissi{\`e}re,
+  ``A nudge-based intervention to reduce problematic smartphone use: Randomised
+  controlled trial,'' \emph{International Journal of Mental Health and
+  Addiction}, vol.~21, no.~6, pp. 3842--3864, 2023. [Online]. Available:
+  \url{https://doi.org/10.1007/s11469-022-00826-w}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Novianty2025}
 \BIBentryALTinterwordspacing
-L.~Novianty, F.~Binti Moh.~Said, and N.~Nambiar, ``Intervention and evaluation of mindfulness mobile application on mental health: A scoping review,'' \emph{The Malaysian Journal of Nursing}, vol.~16, no. Suppl. 2, pp. 136--146, 2025. [Online]. Available: \url{https://doi.org/10.31674/mjn.2025.v16isupp2.016}
+L.~Novianty, F.~Binti Moh.~Said, and N.~Nambiar, ``Intervention and evaluation
+  of mindfulness mobile application on mental health: A scoping review,''
+  \emph{The Malaysian Journal of Nursing}, vol.~16, no. Suppl. 2, pp. 136--146,
+  2025. [Online]. Available:
+  \url{https://doi.org/10.31674/mjn.2025.v16isupp2.016}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Wazulin2025}
 \BIBentryALTinterwordspacing
-L.~Wazulin, M.~Jamin, I.~Andone, K.~Blaszkiewicz, I.~Reinhard, M.~Eibes, R.~C. Wolf, Q.~Kasem, A.~Markowetz, T.~Lem{\'e}nager, and P.~Bach, ``Investigation of smartphone use characteristics underlying problematic smartphone use by dense longitudinal smartphone tracking,'' \emph{Computers in Human Behavior}, vol. 173, p. 108766, 2025. [Online]. Available: \url{https://doi.org/10.1016/j.chb.2025.108766}
+L.~Wazulin, M.~Jamin, I.~Andone, K.~Blaszkiewicz, I.~Reinhard, M.~Eibes, R.~C.
+  Wolf, Q.~Kasem, A.~Markowetz, T.~Lem{\'e}nager, and P.~Bach, ``Investigation
+  of smartphone use characteristics underlying problematic smartphone use by
+  dense longitudinal smartphone tracking,'' \emph{Computers in Human Behavior},
+  vol. 173, p. 108766, 2025. [Online]. Available:
+  \url{https://doi.org/10.1016/j.chb.2025.108766}
 \BIBentrySTDinterwordspacing
 
 \bibitem{FishSaul2019}
 \BIBentryALTinterwordspacing
-M.~T. Fish and A.~D. Saul, ``The gamification of meditation: A randomized-controlled study of a prescribed mobile mindfulness meditation application in reducing college students' depression,'' \emph{Simulation \& Gaming}, vol.~50, no.~4, pp. 419--435, 2019. [Online]. Available: \url{https://doi.org/10.1177/1046878119851821}
+M.~T. Fish and A.~D. Saul, ``The gamification of meditation: A
+  randomized-controlled study of a prescribed mobile mindfulness meditation
+  application in reducing college students' depression,'' \emph{Simulation \&
+  Gaming}, vol.~50, no.~4, pp. 419--435, 2019. [Online]. Available:
+  \url{https://doi.org/10.1177/1046878119851821}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Lattie2022}
 \BIBentryALTinterwordspacing
-E.~G. Lattie, K.~A. Cohen, E.~Hersch, K.~D.~A. Williams, K.~P. Kruzan, C.~MacIver, J.~Hermes, K.~Maddi, M.~Kwasny, and D.~C. Mohr, ``Uptake and effectiveness of a self-guided mobile app platform for college student mental health,'' \emph{Internet Interventions}, vol.~27, p. 100493, 2022. [Online]. Available: \url{https://doi.org/10.1016/j.invent.2021.100493}
+E.~G. Lattie, K.~A. Cohen, E.~Hersch, K.~D.~A. Williams, K.~P. Kruzan,
+  C.~MacIver, J.~Hermes, K.~Maddi, M.~Kwasny, and D.~C. Mohr, ``Uptake and
+  effectiveness of a self-guided mobile app platform for college student mental
+  health,'' \emph{Internet Interventions}, vol.~27, p. 100493, 2022. [Online].
+  Available: \url{https://doi.org/10.1016/j.invent.2021.100493}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Huberty2019}
 \BIBentryALTinterwordspacing
-J.~Huberty, J.~Green, C.~Glissmann, L.~Larkey, M.~Puzia, and C.~Lee, ``Efficacy of the mindfulness meditation mobile app ``calm'' to reduce stress among college students: Randomized controlled trial,'' \emph{JMIR mHealth and uHealth}, vol.~7, no.~6, p. e14273, 2019. [Online]. Available: \url{https://doi.org/10.2196/14273}
+J.~Huberty, J.~Green, C.~Glissmann, L.~Larkey, M.~Puzia, and C.~Lee, ``Efficacy
+  of the mindfulness meditation mobile app ``calm'' to reduce stress among
+  college students: Randomized controlled trial,'' \emph{JMIR mHealth and
+  uHealth}, vol.~7, no.~6, p. e14273, 2019. [Online]. Available:
+  \url{https://doi.org/10.2196/14273}
 \BIBentrySTDinterwordspacing
 
 \bibitem{LeeChoi2022}
 \BIBentryALTinterwordspacing
-S.~J. Lee, M.~J. Choi, S.~H. Yu, H.~Kim, S.~J. Park, and I.~Y. Choi, ``Development and evaluation of smartphone usage management system for preventing problematic smartphone use,'' \emph{Digital Health}, vol.~8, p. 20552076221089095, 2022. [Online]. Available: \url{https://doi.org/10.1177/20552076221089095}
+S.~J. Lee, M.~J. Choi, S.~H. Yu, H.~Kim, S.~J. Park, and I.~Y. Choi,
+  ``Development and evaluation of smartphone usage management system for
+  preventing problematic smartphone use,'' \emph{Digital Health}, vol.~8, p.
+  20552076221089095, 2022. [Online]. Available:
+  \url{https://doi.org/10.1177/20552076221089095}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Scibetta2026}
 \BIBentryALTinterwordspacing
-L.~Scibetta and A.~Monge~Roffarello, ``Brainy: a virtual pet encouraging digital wellbeing,'' in \emph{Proceedings of the 2026 International Conference on Advanced Visual Interfaces (AVI)}.\hskip 1em plus 0.5em minus 0.4em\relax ACM, 2026, pp. 1--5. [Online]. Available: \url{https://doi.org/10.1145/3811427.3811476}
+L.~Scibetta and A.~Monge~Roffarello, ``Brainy: a virtual pet encouraging
+  digital wellbeing,'' in \emph{Proceedings of the 2026 International
+  Conference on Advanced Visual Interfaces (AVI)}.\hskip 1em plus 0.5em minus
+  0.4em\relax ACM, 2026, pp. 1--5. [Online]. Available:
+  \url{https://doi.org/10.1145/3811427.3811476}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Scott2024}
 \BIBentryALTinterwordspacing
-A.~E. Scott, L.~Reicherts, A.~K. Purohit, E.~Hossain, E.~Stefanidi, N.~Wagener, J.~Sch{\"o}ning, Y.~Rogers, and A.~Holzer, ``{DIY} digital interventions: Behaviour change with trigger-action programming,'' \emph{Proceedings of the ACM on Human-Computer Interaction}, vol.~8, no. MHCI, pp. 1--28, 2024. [Online]. Available: \url{https://doi.org/10.1145/3676497}
+A.~E. Scott, L.~Reicherts, A.~K. Purohit, E.~Hossain, E.~Stefanidi, N.~Wagener,
+  J.~Sch{\"o}ning, Y.~Rogers, and A.~Holzer, ``{DIY} digital interventions:
+  Behaviour change with trigger-action programming,'' \emph{Proceedings of the
+  ACM on Human-Computer Interaction}, vol.~8, no. MHCI, pp. 1--28, 2024.
+  [Online]. Available: \url{https://doi.org/10.1145/3676497}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Lee2016}
 \BIBentryALTinterwordspacing
-S.-J. Lee, M.~J. Rho, I.~H. Yook, S.-H. Park, K.-S. Jang, B.-J. Park, O.~Lee, D.~K. Lee, D.-J. Kim, and I.~Y. Choi, ``Design, development and implementation of a smartphone overdependence management system for the self-control of smart devices,'' \emph{Applied Sciences}, vol.~6, no.~12, p. 440, 2016. [Online]. Available: \url{https://doi.org/10.3390/app6120440}
+S.-J. Lee, M.~J. Rho, I.~H. Yook, S.-H. Park, K.-S. Jang, B.-J. Park, O.~Lee,
+  D.~K. Lee, D.-J. Kim, and I.~Y. Choi, ``Design, development and
+  implementation of a smartphone overdependence management system for the
+  self-control of smart devices,'' \emph{Applied Sciences}, vol.~6, no.~12, p.
+  440, 2016. [Online]. Available: \url{https://doi.org/10.3390/app6120440}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Keller2024}
 \BIBentryALTinterwordspacing
-J.~Keller, T.~Herrmann-Schwarz, C.~Roitzheim, L.~Mertens, L.~C. Brockmeier, and A.~K. Purohit, ``A digital nudge-based intervention to interrupt {Instagram} usage: Randomized controlled pilot study,'' \emph{European Journal of Health Psychology}, vol.~31, no.~3, pp. 128--140, 2024. [Online]. Available: \url{https://doi.org/10.1027/2512-8442/a000150}
+J.~Keller, T.~Herrmann-Schwarz, C.~Roitzheim, L.~Mertens, L.~C. Brockmeier, and
+  A.~K. Purohit, ``A digital nudge-based intervention to interrupt {Instagram}
+  usage: Randomized controlled pilot study,'' \emph{European Journal of Health
+  Psychology}, vol.~31, no.~3, pp. 128--140, 2024. [Online]. Available:
+  \url{https://doi.org/10.1027/2512-8442/a000150}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Kim2019}
 \BIBentryALTinterwordspacing
-J.~Kim, J.~Park, H.~Lee, M.~Ko, and U.~Lee, ``{LocknType}: Lockout task intervention for discouraging smartphone app use,'' in \emph{Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems}.\hskip 1em plus 0.5em minus 0.4em\relax ACM, 2019, pp. 1--12. [Online]. Available: \url{https://doi.org/10.1145/3290605.3300927}
+J.~Kim, J.~Park, H.~Lee, M.~Ko, and U.~Lee, ``{LocknType}: Lockout task
+  intervention for discouraging smartphone app use,'' in \emph{Proceedings of
+  the 2019 CHI Conference on Human Factors in Computing Systems}.\hskip 1em
+  plus 0.5em minus 0.4em\relax ACM, 2019, pp. 1--12. [Online]. Available:
+  \url{https://doi.org/10.1145/3290605.3300927}
+\BIBentrySTDinterwordspacing
+
+\bibitem{KabatZinn2003}
+\BIBentryALTinterwordspacing
+J.~Kabat-Zinn, ``Mindfulness-based interventions in context: Past, present, and
+  future,'' \emph{Clinical Psychology: Science and Practice}, vol.~10, no.~2,
+  pp. 144--156, 2003. [Online]. Available:
+  \url{https://doi.org/10.1093/clipsy.bpg016}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Liu2022}
+\BIBentryALTinterwordspacing
+F.~Liu, Z.~Zhang, S.~Liu, and Z.~Feng, ``Effectiveness of brief mindfulness
+  intervention for college students' problematic smartphone use: The mediating
+  role of self-control,'' \emph{PLOS ONE}, vol.~17, no.~12, p. e0279621, 2022.
+  [Online]. Available: \url{https://doi.org/10.1371/journal.pone.0279621}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Throuvala2020}
+\BIBentryALTinterwordspacing
+M.~A. Throuvala, M.~D. Griffiths, M.~Rennoldson, and D.~J. Kuss, ``Mind over
+  matter: Testing the efficacy of an online randomized controlled trial to
+  reduce distraction from smartphone use,'' \emph{International Journal of
+  Environmental Research and Public Health}, vol.~17, no.~13, p. 4842, 2020.
+  [Online]. Available: \url{https://doi.org/10.3390/ijerph17134842}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Durlak2011}
+\BIBentryALTinterwordspacing
+J.~A. Durlak, R.~P. Weissberg, A.~B. Dymnicki, R.~D. Taylor, and K.~B.
+  Schellinger, ``The impact of enhancing students' social and emotional
+  learning: A meta-analysis of school-based universal interventions,''
+  \emph{Child Development}, vol.~82, no.~1, pp. 405--432, 2011. [Online].
+  Available: \url{https://doi.org/10.1111/j.1467-8624.2010.01564.x}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Gilligan2021}
+\BIBentryALTinterwordspacing
+C.~Gilligan, M.~Powell, M.~C. Lynagh, B.~M. Ward, C.~Lonsdale, P.~Harvey, E.~L.
+  James, D.~Rich, S.~P. Dewi, S.~Nepal, H.~A. Croft, and J.~Silverman,
+  ``Interventions for improving medical students' interpersonal communication
+  in medical consultations,'' \emph{Cochrane Database of Systematic Reviews},
+  no.~2, p. CD012418, 2021. [Online]. Available:
+  \url{https://doi.org/10.1002/14651858.CD012418.pub2}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Gollwitzer2006}
+\BIBentryALTinterwordspacing
+P.~M. Gollwitzer and P.~Sheeran, ``Implementation intentions and goal
+  achievement: A meta-analysis of effects and processes,'' \emph{Advances in
+  Experimental Social Psychology}, vol.~38, pp. 69--119, 2006. [Online].
+  Available: \url{https://doi.org/10.1016/S0065-2601(06)38002-1}
+\BIBentrySTDinterwordspacing
+
+\bibitem{LeonMejia2021}
+\BIBentryALTinterwordspacing
+A.~C. Le{\'o}n~Mej{\'\i}a, ``Nomofobia: revisi{\'o}n de la literatura y
+  desarrollo de la versi{\'o}n espa{\~n}ola del nomophobia questionnaire
+  (nmp-q),'' Ph.D. dissertation, Universidad de Salamanca, Salamanca,
+  Espa{\~n}a, 2021, tesis doctoral. [Online]. Available:
+  \url{https://gredos.usal.es/bitstream/handle/10366/149382/Le%C3%B3nMej%C3%ADaAC.pdf?sequence=1}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}

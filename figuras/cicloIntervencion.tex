@@ -1,0 +1,17 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        paso/.style={draw, rounded corners=3pt, align=center, text width=3.4cm, minimum height=1.6cm, font=\footnotesize, fill=gray!10},
+        flecha/.style={-{Stealth[length=2.2mm]}, thick}, node distance=1cm and 1cm]
+        \node[paso] (a) {\textbf{1. Observar}\\Tiempo de uso del día y sesión actual};
+        \node[paso, right=of a] (b) {\textbf{2. Comparar}\\Uso frente al límite personal};
+        \node[paso, right=of b] (c) {\textbf{3. Avisar}\\Vibración, sonido y mensaje de la mascota};
+        \node[paso, below=of c] (d) {\textbf{4. Decidir}\\El usuario elige pausar, hacer una actividad o seguir};
+        \node[paso, left=of d] (e) {\textbf{5. Reforzar}\\Puntos, ánimo de la mascota, racha e insignias};
+        \node[paso, left=of e] (f) {\textbf{6. Ajustar}\\Propuesta semanal de un límite menor};
+        \draw[flecha] (a) -- (b); \draw[flecha] (b) -- (c); \draw[flecha] (c) -- (d);
+        \draw[flecha] (d) -- (e); \draw[flecha] (e) -- (f); \draw[flecha] (f) -- (a);
+    \end{tikzpicture}
+    \caption{Ciclo de intervención de la aplicación.}
+    \label{fig:cicloIntervencion}
+\end{figure}

@@ -1,0 +1,20 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        caja/.style={draw, rounded corners=3pt, align=center, text width=3.5cm, minimum height=1.5cm, font=\footnotesize},
+        flecha/.style={-{Stealth[length=2.2mm]}, thick}, et/.style={font=\scriptsize, align=center, fill=white, inner sep=1.5pt}]
+        \node[caja, fill=gray!25] (app) at (0,0) {\textbf{Equilibria}\\Aplicación Android};
+        \node[caja] (usr) at (0,3.2) {\textbf{Participante}\\Joven de 18 a 26 años};
+        \node[caja] (and) at (-5.4,0) {\textbf{Sistema Android}\\Estadísticas de uso, avisos, vibración y sonido};
+        \node[caja] (goo) at (5.4,0) {\textbf{Google}\\Inicio de sesión};
+        \node[caja] (fir) at (0,-3.2) {\textbf{Cloud Firestore}\\Datos del estudio};
+        \node[caja] (inv) at (5.4,-3.2) {\textbf{Equipo investigador}\\Análisis de resultados};
+        \draw[flecha, <->, >={Stealth[length=2.2mm]}] (usr) -- node[et]{Usa la aplicación\\y recibe señales} (app);
+        \draw[flecha, <->, >={Stealth[length=2.2mm]}] (app) -- node[et]{Eventos\\y avisos} (and);
+        \draw[flecha] (app) -- node[et]{Autentica} (goo);
+        \draw[flecha, <->, >={Stealth[length=2.2mm]}] (app) -- node[et]{Progreso, resúmenes\\y cuestionarios} (fir);
+        \draw[flecha] (inv) -- node[et]{Consulta} (fir);
+    \end{tikzpicture}
+    \caption{Diagrama de contexto del sistema.}
+    \label{fig:arquitecturaContexto}
+\end{figure}

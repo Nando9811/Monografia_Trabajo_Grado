@@ -1,0 +1,19 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        capa/.style={draw, rounded corners=3pt, align=center, text width=7.6cm, minimum height=1.3cm, font=\footnotesize},
+        apoyo/.style={draw, dashed, rounded corners=3pt, align=center, text width=4cm, minimum height=1.3cm, font=\footnotesize},
+        flecha/.style={-{Stealth[length=2.2mm]}, thick}, et/.style={font=\scriptsize, right}]
+        \node[capa, fill=gray!10] (ui) at (0,0) {\textbf{Presentación}\\Pantallas y estado de cada sección};
+        \node[capa, fill=gray!28] (dom) at (0,-2.2) {\textbf{Dominio}\\Reglas de puntos, racha, insignias, reto semanal y NMP-Q};
+        \node[capa, fill=gray!10] (dat) at (0,-4.4) {\textbf{Datos}\\Almacenamiento en el teléfono y en la nube};
+        \node[apoyo] (not) at (6.8,0) {\textbf{Avisos}\\Señales y trabajos en segundo plano};
+        \node[apoyo] (mon) at (6.8,-2.2) {\textbf{Monitoreo}\\Cálculo del uso del teléfono};
+        \node[apoyo] (syn) at (6.8,-4.4) {\textbf{Sincronización}\\Envío de los datos del estudio};
+        \draw[flecha] (ui) -- node[et]{usa} (dom);
+        \draw[flecha] (dat) -- node[et]{implementa sus contratos} (dom);
+        \draw[flecha] (not) -- (mon); \draw[flecha] (syn) -- (dat);
+    \end{tikzpicture}
+    \caption{Capas de la aplicación y módulos de apoyo.}
+    \label{fig:arquitecturaCapas}
+\end{figure}

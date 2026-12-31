@@ -28,9 +28,13 @@ Monografia/
 │   ├── abstract.tex
 │   ├── resumen.tex
 │   ├── introduccion.tex
-│   └── rev_literatura.tex
+│   ├── rev_literatura.tex
+│   └── diseno_desarrollo.tex
 ├── anexos/
-│   └── anexoA_mapeo.tex    # Anexo A: protocolo del mapeo sistemático
+│   ├── anexoA_mapeo.tex    # Anexo A: protocolo del mapeo sistemático
+│   ├── anexoB_historias.tex # Anexo B: historias de usuario
+│   ├── anexoC_actividades.tex # Anexo C: catálogo de actividades
+│   └── anexoD_nmpq.tex     # Anexo D: ítems del NMP-Q
 ├── tablas/                 # Una tabla por archivo, incluidas con \input
 ├── figuras/                # Figuras en TikZ, incluidas con \input
 └── imagenes/
@@ -65,20 +69,57 @@ latexmk -c
 | Agradecimientos, Abstract y Resumen | ⏳ Pendiente |
 | Capítulo 1 — Introducción | ✅ Completo |
 | Capítulo 2 — Revisión de Literatura y Trabajos Relacionados | ✅ Primera versión |
-| Capítulo 3 — Diseño y Desarrollo de la Aplicación Móvil | ⏳ Pendiente |
+| Capítulo 3 — Diseño y Desarrollo de la Aplicación Móvil | ✅ Primera versión |
 | Capítulo 4 — Implementación | ⏳ Pendiente |
 | Capítulo 5 — Validación y Análisis de Resultados | ⏳ Pendiente |
 | Conclusiones | ⏳ Pendiente |
 | Bibliografía | ✅ Configurada |
 | Anexo A — Protocolo del mapeo sistemático (`Anexos.pdf`) | ✅ Primera versión |
+| Anexos B, C y D — Historias, actividades y NMP-Q (`Anexos.pdf`) | ✅ Primera versión |
 
-> **Extensión objetivo:** entre 90 y 110 páginas. Versión actual: 49 páginas (sin anexos).
+> **Extensión objetivo:** entre 90 y 110 páginas. Versión actual: 72 páginas (sin anexos).
 >
-> **Referencias:** máximo 50 en toda la monografía. Versión actual: 39.
+> **Referencias:** máximo 50 en toda la monografía. Versión actual: 41.
 
 ---
 
 ## Historial de versiones
+
+### V 0.0.8 — Redacción del Capítulo 3: Diseño y Desarrollo
+
+#### Capítulo 3 (≈ 23 páginas)
+
+- **3.1 Enfoque de diseño:** DCU y fuentes de información.
+- **3.2 Análisis del usuario:** primera encuesta (NMP-Q, n = 103), segunda encuesta (n = 22) y perfiles G1–G5.
+- **3.3 Requisitos:** 17 historias en 6 épicas, 13 requisitos funcionales con su alcance real y 6 no funcionales.
+- **3.4 Diseño de la intervención:** ciclo, reglas, señales hápticas y sonoras, límite y reducción progresiva, actividades, gamificación y NMP-Q en la app.
+- **3.5 Prototipado:** láminas P0–P4 y prototipos v1–v8.
+- **3.6 Arquitectura:** contexto, capas, datos y privacidad.
+- El contenido describe la **versión 0.17.0** de la app; las reglas se verificaron en el código.
+
+#### Datos de la primera encuesta
+
+- Se recalcularon a partir de las respuestas originales. Se excluye **una respuesta que no autorizó el tratamiento de datos** (de 104 a 103).
+- Se corrigen errores del informe anterior: número de hombres (54, no 64, antes de la exclusión) y medias por edad.
+- Se agrega la media por ítem para comparar dimensiones de distinto tamaño.
+
+#### Anexos, tablas y figuras
+
+- **Anexo B:** historias de usuario con sus criterios. **Anexo C:** 75 tareas diarias y 100 de *mindfulness*, con su fundamentación. **Anexo D:** ítems del NMP-Q.
+- 16 tablas y 8 figuras nuevas en el capítulo; imágenes de prototipos en `imagenes/prototipos/`.
+
+#### Referencias (de 39 a 41)
+
+- Se agregan `ISO9241210` y `JacobsonTruax1991`.
+- Otras 6 se citan solo en los anexos y no cuentan en la monografía. Se corrige la autoría de una de ellas: *Mind over Matter* (2020) es de Throuvala et al., no de Wilcockson et al.
+
+#### Ajustes en los capítulos 1 y 2
+
+- **Duración:** las fases 5 y 6 de la metodología y la sección 2.1.5 indican ahora que el cuestionario final se habilita 14 días después del inicial, como en la app. Se aclara que ese plazo permite observar cambios iniciales, no la consolidación de un hábito.
+
+#### Pendiente
+
+- Confirmar si los prototipos se evaluaron con usuarios: la fase 3 de la metodología (capítulo 1) lo afirma y el capítulo 3 no lo describe.
 
 ### V 0.0.7 — Base psicológica del Capítulo 2 y correcciones
 
