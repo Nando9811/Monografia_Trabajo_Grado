@@ -74,8 +74,10 @@ latexmk -c
 | Capítulo 5 — Validación y Análisis de Resultados | ⏳ Pendiente |
 | Conclusiones | ⏳ Pendiente |
 | Bibliografía | ✅ Configurada |
-| Anexo A — Protocolo del mapeo sistemático (`Anexos.pdf`) | ✅ Primera versión |
-| Anexos B, C y D — Historias, actividades y NMP-Q (`Anexos.pdf`) | ✅ Primera versión |
+| Anexo A — Protocolo del mapeo sistemático | ✅ Primera versión |
+| Anexo B — Historias de usuario | ✅ Segunda versión |
+| Anexo C — Catálogo de actividades | ✅ Primera versión |
+| Anexo D — Cuestionario NMP-Q en la aplicación | ✅ Primera versión |
 
 > **Extensión objetivo:** entre 90 y 110 páginas. Versión actual: 72 páginas (sin anexos).
 >
@@ -84,6 +86,22 @@ latexmk -c
 ---
 
 ## Historial de versiones
+
+### V 0.0.9 — Requisitos del Capítulo 3 y rediseño de las historias de usuario
+
+#### Capítulo 3
+
+- **Sección 3.3:** se presentan primero los requisitos funcionales, luego los no funcionales y al final las historias de usuario.
+- **Requisitos funcionales:** quedan 12 (RF01–RF12), 8 cumplidos y 4 parciales. Se retira del alcance la gestión de notificaciones de otras aplicaciones y se renumeran los siguientes.
+- Se simplifican las menciones a versiones anteriores del diseño (primeras historias, bocetos y servidor propio).
+
+#### Anexos
+
+- **Anexo B:** las 17 historias se presentan en una matriz por épica, en páginas A3 horizontales dentro de `Anexos.pdf`, con contexto, evento, escenario, resultado esperado, vista del prototipo y lineamientos técnicos. Los textos se ajustaron a la versión 0.17.0 de la app.
+
+#### Pendiente
+
+- Describir en la sección 3.5 la evaluación de los prototipos con usuarios (participantes, resultados y cambios).
 
 ### V 0.0.8 — Redacción del Capítulo 3: Diseño y Desarrollo
 
@@ -116,10 +134,6 @@ latexmk -c
 #### Ajustes en los capítulos 1 y 2
 
 - **Duración:** las fases 5 y 6 de la metodología y la sección 2.1.5 indican ahora que el cuestionario final se habilita 14 días después del inicial, como en la app. Se aclara que ese plazo permite observar cambios iniciales, no la consolidación de un hábito.
-
-#### Pendiente
-
-- Confirmar si los prototipos se evaluaron con usuarios: la fase 3 de la metodología (capítulo 1) lo afirma y el capítulo 3 no lo describe.
 
 ### V 0.0.7 — Base psicológica del Capítulo 2 y correcciones
 

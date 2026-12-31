@@ -28,6 +28,9 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{caption}
 \usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tabularray}
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
@@ -53,6 +56,42 @@
 
 % Las tablas de los anexos se numeran por anexo (Tabla A.1, A.2, ...)
 \renewcommand{\thesection}{\thechapter.\arabic{section}}
+
+% ------------------------------------------ %
+% Matriz de historias de usuario
+% ------------------------------------------ %
+\definecolor{huTitulo}{HTML}{3C78D8}
+\definecolor{huEncabezado}{HTML}{0B5394}
+\definecolor{huCrema}{HTML}{FFF2CC}
+\definecolor{huAzulGris}{HTML}{D0E0E3}
+
+\NewTblrEnviron{matrizhu}
+\SetTblrInner[matrizhu]{
+    width   = \linewidth,
+    colspec = {X[1.25,c] X[1.05,c] X[0.95,c] X[1.75,c] X[2.05,c] X[0.85,c] X[1.75,c] X[2.35,c] X[2.0,c] X[1.5,c] X[2.7,c] X[2.05,c] X[2.5,c]},
+    hlines, vlines,
+    cells   = {m, font=\sffamily\footnotesize},
+    colsep  = 2.5pt, rowsep = 3pt,
+    row{1}  = {bg=huTitulo, fg=white, font=\sffamily\small\bfseries},
+    row{2}  = {bg=huEncabezado, fg=white, font=\sffamily\footnotesize\bfseries\itshape},
+}
+
+% ------------------------------------------ %
+% Páginas A3 horizontales para la matriz de historias (Anexo B)
+% ------------------------------------------ %
+\newcommand{\tamanoPagina}[2]{%
+    \clearpage
+    \setlength{\paperwidth}{#1}\setlength{\paperheight}{#2}%
+    \setlength{\pdfpagewidth}{#1}\setlength{\pdfpageheight}{#2}}
+\newenvironment{paginasAtres}{%
+    \tamanoPagina{420mm}{297mm}%
+    \newgeometry{layoutwidth=420mm, layoutheight=297mm, margin=1.2cm, top=2cm, bottom=1.2cm, headsep=0.4cm}%
+    \setlength{\headwidth}{\textwidth}%
+}{%
+    \tamanoPagina{8.5in}{11in}%
+    \newgeometry{layoutwidth=8.5in, layoutheight=11in, left=3cm, right=3cm, top=3cm, bottom=3cm}%
+    \setlength{\headwidth}{\textwidth}%
+}
 
 % ------------------------------------------ %
 % Documento
@@ -100,7 +139,9 @@
 \renewcommand{\appendixname}{Anexo}
 
 \input{anexos/anexoA_mapeo.tex}
+\begin{paginasAtres}
 \input{anexos/anexoB_historias.tex}
+\end{paginasAtres}
 \input{anexos/anexoC_actividades.tex}
 \input{anexos/anexoD_nmpq.tex}
 

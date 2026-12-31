@@ -1,42 +1,409 @@
-{
-    \footnotesize
-    \renewcommand{\arraystretch}{1.1}
+% Matriz de historias de usuario: una tabla por épica (formato A3 horizontal).
+% Los estilos (matrizhu, colores) se definen en Anexos.tex
 
-    \begin{longtable}{L{1.2cm} L{5.4cm} L{7.4cm}}
+% ---------- HE-01 Acceso con Google ----------
+\begin{table}[H]
+\setstretch{1.1}
+\caption{Historias de usuario de la épica HE-01: Acceso con Google.}
+\begin{matrizhu}{row{3-Z} = {bg=huCrema}}
+    \SetCell[c=2]{c} Nombre del proyecto: & & \SetCell[c=11]{l} Equilibria: aplicación móvil para la reducción de la nomofobia & & & & & & & & & & \\
+    Épica & Historia de usuario & Rol & Característica / Funcionalidad & Razón / Resultado & Código CA & Criterio de aceptación & Contexto & Evento & Escenario & Resultado / Comportamiento esperado & Vista del prototipo & Lineamientos técnicos \\
+    \SetCell[r=8]{c} {HE-01 \\ Acceso con Google}
+      & \SetCell[r=3]{c} HU-01
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero registrarme con mi cuenta de Google
+      & \SetCell[r=3]{c} Para vincular mi perfil de forma automática, sin completar un formulario de registro manual
+      & \SetCell[r=3]{c} CA-01
+      & \SetCell[r=3]{c} Registro y vinculación del perfil mediante Google
+      & El usuario accede por primera vez, elige una cuenta válida y autoriza el acceso
+      & \SetCell[r=3]{c} El usuario selecciona «Continuar con Google»
+      & Registro exitoso
+      & El sistema crea el perfil y lo vincula con la cuenta de Google
+      & \SetCell[r=3]{c} Pantalla de bienvenida con el botón «Continuar con Google»
+      & \SetCell[r=3]{c} {\textbullet\ Usar Credential Manager con la identidad de Google. \\ \textbullet\ Crear el perfil una sola vez por cuenta.} \\
+     & & & & & &
+      & El usuario cierra la ventana o no elige una cuenta &
+      & Registro cancelado
+      & El sistema no crea el perfil y permite intentarlo de nuevo & & \\
+     & & & & & &
+      & Se presenta un error durante la autenticación &
+      & Error de conexión
+      & El sistema informa que no fue posible completar el registro y que no se creó ningún perfil & & \\
+    
+      & \SetCell[r=3]{c} HU-02
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero iniciar sesión con la cuenta de Google vinculada a mi perfil
+      & \SetCell[r=3]{c} Para recuperar mi información y continuar mi seguimiento sin recordar otra contraseña
+      & \SetCell[r=3]{c} CA-02
+      & \SetCell[r=3]{c} Autenticación y acceso al perfil mediante Google
+      & La cuenta corresponde a un perfil existente
+      & \SetCell[r=3]{c} El usuario selecciona «Continuar con Google» y elige su cuenta
+      & Acceso exitoso
+      & El sistema valida la cuenta y abre el perfil del usuario
+      & \SetCell[r=3]{c} Pantalla de bienvenida con el botón «Continuar con Google»
+      & \SetCell[r=3]{c} {\textbullet\ Gestionar la sesión y los errores de autenticación. \\ \textbullet\ Evitar perfiles duplicados.} \\
+     & & & & & &
+      & La cuenta elegida no está vinculada a un perfil &
+      & Cuenta sin perfil
+      & El sistema informa la situación y ofrece crear una cuenta & & \\
+     & & & & & &
+      & El usuario cancela o falla la conexión &
+      & Acceso no completado
+      & El sistema no permite el acceso y ofrece intentarlo de nuevo & & \\
+    
+      & \SetCell[r=2]{c} HU-03
+      & \SetCell[r=2]{c} Usuario
+      & \SetCell[r=2]{c} Quiero cerrar sesión
+      & \SetCell[r=2]{c} Para proteger mi información y evitar que otras personas accedan a mi perfil
+      & \SetCell[r=2]{c} CA-03
+      & \SetCell[r=2]{c} Cierre de sesión
+      & El usuario tiene una sesión activa
+      & \SetCell[r=2]{c} El usuario selecciona «Cerrar sesión» en su perfil
+      & Cierre exitoso
+      & El sistema finaliza la sesión y muestra la pantalla de bienvenida
+      & \SetCell[r=2]{c} Sección \textit{Perfil} con la opción «Cerrar sesión»
+      & \SetCell[r=2]{c} {\textbullet\ Cerrar la sesión con las bibliotecas de autenticación utilizadas.} \\
+     & & & & & &
+      & El usuario ya cerró sesión e intenta volver a una pantalla privada &
+      & Acceso sin sesión
+      & El sistema solicita iniciar sesión de nuevo & & \\
+\end{matrizhu}
+\end{table}
+\clearpage
 
-        \caption{\centering{Historias de usuario y criterios de aceptación.}}
-        \label{tab:historiasDetalle} \\
+% ---------- HE-02 Monitoreo ----------
+\begin{table}[H]
+\setstretch{1.1}
+\caption{Historias de usuario de la épica HE-02: Monitoreo.}
+\begin{matrizhu}{row{3-Z} = {bg=huAzulGris}}
+    \SetCell[c=2]{c} Nombre del proyecto: & & \SetCell[c=11]{l} Equilibria: aplicación móvil para la reducción de la nomofobia & & & & & & & & & & \\
+    Épica & Historia de usuario & Rol & Característica / Funcionalidad & Razón / Resultado & Código CA & Criterio de aceptación & Contexto & Evento & Escenario & Resultado / Comportamiento esperado & Vista del prototipo & Lineamientos técnicos \\
+    \SetCell[r=10]{c} {HE-02 \\ Monitoreo}
+      & \SetCell[r=4]{c} HU-04
+      & \SetCell[r=4]{c} Usuario
+      & \SetCell[r=4]{c} Quiero consultar el tiempo diario de uso de mi smartphone
+      & \SetCell[r=4]{c} Para conocer cuánto tiempo dedico al dispositivo y evaluar si cumplo mis objetivos
+      & \SetCell[r=4]{c} CA-04
+      & \SetCell[r=4]{c} Consulta del tiempo diario de uso
+      & El permiso de acceso al uso está concedido y hay registros del día
+      & \SetCell[r=4]{c} El usuario accede a \textit{Monitoreo} y consulta el tiempo de uso
+      & Datos disponibles
+      & El sistema muestra el tiempo total de uso del día consultado
+      & \SetCell[r=4]{c} Pantalla de monitoreo con el tiempo total, la fecha y la opción «Consultar otro día»
+      & \SetCell[r=4]{c} {\textbullet\ Consultar el uso con \texttt{UsageStatsManager}. \\ \textbullet\ Gestionar el permiso especial de acceso al uso. \\ \textbullet\ Filtrar los registros por día.} \\
+     & & & & & &
+      & El usuario no ha concedido el permiso &
+      & Permiso faltante
+      & El sistema explica cómo habilitarlo y abre los ajustes del teléfono & & \\
+     & & & & & &
+      & No existen registros para el día elegido &
+      & Día sin registros
+      & El sistema informa que no hay datos y no los presenta como cero minutos & & \\
+     & & & & & &
+      & Se produce un error al consultar los datos &
+      & Error de consulta
+      & El sistema informa el error y permite reintentar & & \\
+    
+      & \SetCell[r=3]{c} HU-05
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero consultar la frecuencia con la que reviso mi smartphone
+      & \SetCell[r=3]{c} Para reconocer mis patrones de consulta y mejorar mis hábitos digitales
+      & \SetCell[r=3]{c} CA-05
+      & \SetCell[r=3]{c} Consulta de la frecuencia diaria de revisión
+      & El permiso está concedido y Android registró activaciones de pantalla
+      & \SetCell[r=3]{c} El usuario accede a \textit{Monitoreo} y consulta las activaciones de pantalla
+      & Datos disponibles
+      & El sistema muestra el número de activaciones del día seleccionado
+      & \SetCell[r=3]{c} Pantalla de monitoreo con el contador de activaciones y acceso a días anteriores
+      & \SetCell[r=3]{c} {\textbullet\ Contar los eventos \texttt{SCREEN\_INTERACTIVE} de \texttt{UsageEvents} dentro del día.} \\
+     & & & & & &
+      & El usuario no ha concedido el permiso &
+      & Permiso faltante
+      & El sistema indica cómo habilitarlo & & \\
+     & & & & & &
+      & No hay eventos registrados para ese día &
+      & Día sin registros
+      & El sistema informa la situación sin mostrar un cero como resultado confirmado & & \\
+    
+      & \SetCell[r=3]{c} HU-06
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero consultar las aplicaciones que utilizo y sus horarios de uso
+      & \SetCell[r=3]{c} Para identificar en qué aplicaciones y momentos del día se concentra mi uso
+      & \SetCell[r=3]{c} CA-06
+      & \SetCell[r=3]{c} Consulta de aplicaciones y horarios de uso
+      & El permiso está concedido y hay registros de aplicaciones
+      & \SetCell[r=3]{c} El usuario accede a \textit{Monitoreo} y consulta las aplicaciones
+      & Datos disponibles
+      & El sistema muestra cada aplicación con su tiempo y la franja del día de mayor uso
+      & \SetCell[r=3]{c} Pantalla de monitoreo con la lista de aplicaciones y un resumen por franja: madrugada, mañana, tarde y noche
+      & \SetCell[r=3]{c} {\textbullet\ Agrupar el tiempo por aplicación. \\ \textbullet\ Clasificar los eventos en cuatro franjas de seis horas.} \\
+     & & & & & &
+      & El usuario no ha concedido el permiso &
+      & Permiso faltante
+      & El sistema indica cómo habilitarlo & & \\
+     & & & & & &
+      & No hay registros o se produce un error &
+      & Información no disponible
+      & El sistema informa la situación sin mostrar datos incorrectos & & \\
+\end{matrizhu}
+\end{table}
+\clearpage
 
-        \hline
-        \textbf{ID} & \textbf{Historia} & \textbf{Escenarios y resultado esperado} \\ \hline
-        \endfirsthead
+% ---------- HE-03 Objetivos ----------
+\begin{table}[H]
+\setstretch{1.1}
+\caption{Historias de usuario de la épica HE-03: Objetivos.}
+\begin{matrizhu}{row{3-Z} = {bg=huCrema}}
+    \SetCell[c=2]{c} Nombre del proyecto: & & \SetCell[c=11]{l} Equilibria: aplicación móvil para la reducción de la nomofobia & & & & & & & & & & \\
+    Épica & Historia de usuario & Rol & Característica / Funcionalidad & Razón / Resultado & Código CA & Criterio de aceptación & Contexto & Evento & Escenario & Resultado / Comportamiento esperado & Vista del prototipo & Lineamientos técnicos \\
+    \SetCell[r=8]{c} {HE-03 \\ Objetivos}
+      & \SetCell[r=3]{c} HU-07
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero definir mi propio objetivo de uso del smartphone
+      & \SetCell[r=3]{c} Para establecer una meta acorde con mis hábitos y hacer seguimiento a mi progreso
+      & \SetCell[r=3]{c} CA-07
+      & \SetCell[r=3]{c} Configuración del límite diario
+      & El usuario elige un límite distinto al actual
+      & \SetCell[r=3]{c} El usuario accede a \textit{Objetivos}, ajusta el límite y selecciona «Guardar»
+      & Objetivo válido
+      & El sistema guarda el límite e informa que rige desde el día siguiente
+      & \SetCell[r=3]{c} Pantalla de límite diario con controles para aumentar o disminuir, y botones para guardar o cancelar
+      & \SetCell[r=3]{c} {\textbullet\ Ajustar el límite en pasos de 30 minutos. \\ \textbullet\ Evaluar cada día con el límite vigente al iniciarlo.} \\
+     & & & & & &
+      & El usuario intenta superar el valor mínimo o máximo &
+      & Valor fuera de rango
+      & El sistema mantiene el límite entre 30 minutos y 24 horas & & \\
+     & & & & & &
+      & El usuario selecciona «Cancelar» &
+      & Cambio cancelado
+      & El sistema conserva el objetivo anterior & & \\
+    
+      & \SetCell[r=3]{c} HU-08
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero configurar recordatorios
+      & \SetCell[r=3]{c} Para recibir avisos, en los horarios que elija, que me ayuden a cumplir mis objetivos
+      & \SetCell[r=3]{c} CA-08
+      & \SetCell[r=3]{c} Configuración de recordatorios personales
+      & Los recordatorios están activos y el permiso de notificaciones está concedido
+      & \SetCell[r=3]{c} El usuario accede a \textit{Recordatorios} y cambia la configuración
+      & Recordatorio programado
+      & El sistema guarda los horarios y emite los avisos a esas horas
+      & \SetCell[r=3]{c} Pantalla con un interruptor y un selector para un máximo de tres horarios
+      & \SetCell[r=3]{c} {\textbullet\ Programar los avisos con \texttt{AlarmManager} y \texttt{WorkManager}. \\ \textbullet\ Gestionar el permiso de notificaciones.} \\
+     & & & & & &
+      & El usuario desactiva los recordatorios &
+      & Recordatorios desactivados
+      & El sistema deja de programar avisos & & \\
+     & & & & & &
+      & Falta el permiso de notificaciones &
+      & Permiso faltante
+      & El sistema informa al usuario cómo habilitarlo & & \\
+    
+      & \SetCell[r=2]{c} HU-09
+      & \SetCell[r=2]{c} Usuario
+      & \SetCell[r=2]{c} Quiero elegir entre pausas saludables y otras intervenciones
+      & \SetCell[r=2]{c} Para regular mi uso con las estrategias que prefiera y mantener el control sobre ellas
+      & \SetCell[r=2]{c} CA-09
+      & \SetCell[r=2]{c} Configuración voluntaria de intervenciones
+      & El usuario activa una o varias intervenciones
+      & \SetCell[r=2]{c} El usuario accede a \textit{Intervenciones} y activa o desactiva opciones
+      & Intervenciones activas
+      & El sistema guarda la preferencia y habilita solo las opciones elegidas
+      & \SetCell[r=2]{c} Pantalla de intervenciones con pausas saludables, respiración guiada y descanso visual
+      & \SetCell[r=2]{c} {\textbullet\ Guardar los cambios de forma automática. \\ \textbullet\ Separar las intervenciones del monitoreo.} \\
+     & & & & & &
+      & El usuario no activa ninguna intervención &
+      & Sin intervenciones
+      & El sistema permite continuar y el monitoreo sigue funcionando & & \\
+\end{matrizhu}
+\end{table}
+\clearpage
 
-        \multicolumn{3}{l}{\textit{Continuación de la Tabla \ref{tab:historiasDetalle}}} \\ \hline
-        \textbf{ID} & \textbf{Historia} & \textbf{Escenarios y resultado esperado} \\ \hline
-        \endhead
+% ---------- HE-04 Mascota y actividades ----------
+\begin{table}[H]
+\setstretch{1.1}
+\caption{Historias de usuario de la épica HE-04: Mascota y actividades.}
+\begin{matrizhu}{row{3-Z} = {bg=huAzulGris}}
+    \SetCell[c=2]{c} Nombre del proyecto: & & \SetCell[c=11]{l} Equilibria: aplicación móvil para la reducción de la nomofobia & & & & & & & & & & \\
+    Épica & Historia de usuario & Rol & Característica / Funcionalidad & Razón / Resultado & Código CA & Criterio de aceptación & Contexto & Evento & Escenario & Resultado / Comportamiento esperado & Vista del prototipo & Lineamientos técnicos \\
+    \SetCell[r=8]{c} {HE-04 \\ Mascota y actividades}
+      & \SetCell[r=3]{c} HU-10
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero consultar la mascota virtual
+      & \SetCell[r=3]{c} Para observar mi avance de una manera visual y motivadora
+      & \SetCell[r=3]{c} CA-10
+      & \SetCell[r=3]{c} Visualización de la mascota y del progreso
+      & Hay datos de uso del día y progreso guardado
+      & \SetCell[r=3]{c} El usuario ingresa a \textit{Inicio} o a la pestaña \textit{Mascota}
+      & Progreso disponible
+      & El sistema muestra la mascota con el ánimo que corresponde al uso del día, los puntos y el nivel
+      & \SetCell[r=3]{c} Pantalla de inicio con la mascota, los puntos y la barra de progreso
+      & \SetCell[r=3]{c} {\textbullet\ Calcular el ánimo a partir del uso y del límite. \\ \textbullet\ Separar la regla del ánimo de la acumulación de puntos.} \\
+     & & & & & &
+      & Todavía no hay datos de uso del día &
+      & Día sin datos
+      & El sistema muestra la mascota confundida e indica que aún no hay registros & & \\
+     & & & & & &
+      & Se produce un error al recuperar el progreso &
+      & Error de carga
+      & El sistema informa el error sin mostrar datos incorrectos & & \\
+    
+      & \SetCell[r=2]{c} HU-11
+      & \SetCell[r=2]{c} Usuario
+      & \SetCell[r=2]{c} Quiero registrar y completar tareas y pausas saludables
+      & \SetCell[r=2]{c} Para obtener puntos, incorporar descansos en mi rutina y ver mis avances
+      & \SetCell[r=2]{c} CA-11
+      & \SetCell[r=2]{c} Registro de tareas y pausas con asignación de puntos
+      & La actividad cumple las condiciones para sumar puntos
+      & \SetCell[r=2]{c} El usuario completa una tarea o una pausa saludable
+      & Actividad completada
+      & El sistema la registra, asigna los puntos una sola vez y actualiza el progreso
+      & \SetCell[r=2]{c} Sección de actividades del día con tareas, pausas y puntos obtenidos
+      & \SetCell[r=2]{c} {\textbullet\ Validar las condiciones antes de asignar puntos. \\ \textbullet\ Evitar asignaciones duplicadas.} \\
+     & & & & & &
+      & El usuario ya alcanzó los 100 puntos del día &
+      & Tope diario alcanzado
+      & El sistema registra la actividad sin superar el tope & & \\
+    
+      & \SetCell[r=3]{c} HU-12
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero consultar mi progreso y desbloquear insignias
+      & \SetCell[r=3]{c} Para reconocer mis logros y mantener la motivación
+      & \SetCell[r=3]{c} CA-12
+      & \SetCell[r=3]{c} Visualización del progreso y desbloqueo de insignias
+      & El usuario cumple la condición de una insignia
+      & \SetCell[r=3]{c} El usuario consulta sus insignias o completa un logro
+      & Insignia desbloqueada
+      & El sistema la desbloquea y registra la fecha
+      & \SetCell[r=3]{c} Pestaña \textit{Mascota} con el nivel, los puntos y las 14 insignias
+      & \SetCell[r=3]{c} {\textbullet\ Definir una condición por insignia. \\ \textbullet\ Guardar las insignias obtenidas en la cuenta del usuario.} \\
+     & & & & & &
+      & El usuario aún no cumple la condición &
+      & Insignia pendiente
+      & El sistema la muestra bloqueada y explica cómo se gana & & \\
+     & & & & & &
+      & El usuario ya obtuvo la insignia &
+      & Insignia obtenida
+      & El sistema la conserva y no la concede de nuevo & & \\
+\end{matrizhu}
+\end{table}
+\clearpage
 
-        \multicolumn{3}{r}{\textit{Continúa en la siguiente página}} \\
-        \endfoot
+% ---------- HE-05 Seguimiento ----------
+\begin{table}[H]
+\setstretch{1.1}
+\caption{Historias de usuario de la épica HE-05: Seguimiento.}
+\begin{matrizhu}{row{3-Z} = {bg=huCrema}}
+    \SetCell[c=2]{c} Nombre del proyecto: & & \SetCell[c=11]{l} Equilibria: aplicación móvil para la reducción de la nomofobia & & & & & & & & & & \\
+    Épica & Historia de usuario & Rol & Característica / Funcionalidad & Razón / Resultado & Código CA & Criterio de aceptación & Contexto & Evento & Escenario & Resultado / Comportamiento esperado & Vista del prototipo & Lineamientos técnicos \\
+    \SetCell[r=7]{c} {HE-05 \\ Seguimiento}
+      & \SetCell[r=3]{c} HU-13
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero consultar mi progreso diario y semanal
+      & \SetCell[r=3]{c} Para reconocer la evolución de mis hábitos y comparar periodos
+      & \SetCell[r=3]{c} CA-13
+      & \SetCell[r=3]{c} Consulta del progreso diario y semanal
+      & Existen registros para el periodo
+      & \SetCell[r=3]{c} El usuario accede a \textit{Progreso} y elige la vista por día o por semana
+      & Datos disponibles
+      & El sistema muestra el tiempo de uso, las activaciones y las actividades del periodo
+      & \SetCell[r=3]{c} Pestaña \textit{Resumen} con selector de periodo, indicadores y gráfico de la semana
+      & \SetCell[r=3]{c} {\textbullet\ Agrupar los registros por día y por semana. \\ \textbullet\ Calcular los indicadores con los datos disponibles.} \\
+     & & & & & &
+      & No hay registros para el periodo &
+      & Periodo sin datos
+      & El sistema informa que no existen registros & & \\
+     & & & & & &
+      & Se produce un error al cargar el resumen &
+      & Error de carga
+      & El sistema informa que no fue posible cargarlo & & \\
+    
+      & \SetCell[r=2]{c} HU-14
+      & \SetCell[r=2]{c} Usuario
+      & \SetCell[r=2]{c} Quiero consultar el cumplimiento de mis objetivos
+      & \SetCell[r=2]{c} Para conocer las metas cumplidas y lo que me falta por alcanzar
+      & \SetCell[r=2]{c} CA-14
+      & \SetCell[r=2]{c} Consulta del cumplimiento de objetivos
+      & El usuario eligió un día con registros
+      & \SetCell[r=2]{c} El usuario consulta su objetivo en \textit{Progreso}
+      & Cumplimiento diario
+      & El sistema muestra el uso frente al límite y la diferencia entre ambos
+      & \SetCell[r=2]{c} Pestaña \textit{Resumen} con el objetivo, el resultado y el estado de cumplimiento
+      & \SetCell[r=2]{c} {\textbullet\ Comparar el uso de cada periodo con el límite. \\ \textbullet\ Meta semanal: al menos cinco de siete días.} \\
+     & & & & & &
+      & El usuario eligió una semana con registros &
+      & Cumplimiento semanal
+      & El sistema muestra los días dentro del objetivo y si alcanzó la meta de la semana & & \\
+    
+      & \SetCell[r=2]{c} HU-15
+      & \SetCell[r=2]{c} Usuario
+      & \SetCell[r=2]{c} Quiero consultar mi historial de tareas, pausas y recompensas
+      & \SetCell[r=2]{c} Para revisar las actividades completadas y los puntos e insignias obtenidos
+      & \SetCell[r=2]{c} CA-15
+      & \SetCell[r=2]{c} Consulta del historial de actividades y recompensas
+      & Existen actividades o recompensas registradas
+      & \SetCell[r=2]{c} El usuario accede a la pestaña \textit{Actividades}
+      & Historial disponible
+      & El sistema muestra cada registro con su tipo, fecha y puntos
+      & \SetCell[r=2]{c} Pestaña \textit{Actividades} con la lista por fecha y filtros por tipo de registro
+      & \SetCell[r=2]{c} {\textbullet\ Ordenar los registros por fecha. \\ \textbullet\ Permitir filtrar por tipo de actividad.} \\
+     & & & & & &
+      & El usuario aún no tiene registros &
+      & Historial vacío
+      & El sistema lo informa e invita a realizar la primera tarea & & \\
+\end{matrizhu}
+\end{table}
+\clearpage
 
-        \endlastfoot
+% ---------- HE-06 Evaluación NMP-Q ----------
+\begin{table}[H]
+\setstretch{1.1}
+\caption{Historias de usuario de la épica HE-06: Evaluación NMP-Q.}
+\begin{matrizhu}{row{3-Z} = {bg=huAzulGris}}
+    \SetCell[c=2]{c} Nombre del proyecto: & & \SetCell[c=11]{l} Equilibria: aplicación móvil para la reducción de la nomofobia & & & & & & & & & & \\
+    Épica & Historia de usuario & Rol & Característica / Funcionalidad & Razón / Resultado & Código CA & Criterio de aceptación & Contexto & Evento & Escenario & Resultado / Comportamiento esperado & Vista del prototipo & Lineamientos técnicos \\
+    \SetCell[r=6]{c} {HE-06 \\ Evaluación NMP-Q}
+      & \SetCell[r=3]{c} HU-16
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero responder un cuestionario inicial de nomofobia
+      & \SetCell[r=3]{c} Para registrar mi situación inicial antes de utilizar la aplicación
+      & \SetCell[r=3]{c} CA-16
+      & \SetCell[r=3]{c} Registro de la evaluación inicial
+      & El usuario respondió los 20 ítems
+      & \SetCell[r=3]{c} El usuario responde el cuestionario y selecciona «Enviar»
+      & Cuestionario completo
+      & El sistema guarda las respuestas, calcula la puntuación y registra la fecha
+      & \SetCell[r=3]{c} Cuestionario por pasos, un bloque por dimensión, y mensaje de confirmación
+      & \SetCell[r=3]{c} {\textbullet\ Aplicar los 20 ítems del NMP-Q con la escala de 1 a 7. \\ \textbullet\ Validar las respuestas obligatorias.} \\
+     & & & & & &
+      & Quedan preguntas sin responder &
+      & Cuestionario incompleto
+      & El sistema solicita completar las preguntas pendientes & & \\
+     & & & & & &
+      & Se produce un error al guardar &
+      & Error de envío
+      & El sistema conserva las respuestas en el teléfono y vuelve a intentar el envío & & \\
+    
+      & \SetCell[r=3]{c} HU-17
+      & \SetCell[r=3]{c} Usuario
+      & \SetCell[r=3]{c} Quiero responder un cuestionario final de nomofobia
+      & \SetCell[r=3]{c} Para completar la medición que permite identificar posibles cambios en mi nivel de nomofobia
+      & \SetCell[r=3]{c} CA-17
+      & \SetCell[r=3]{c} Registro de la evaluación final
+      & Pasaron 14 días desde la evaluación inicial y respondió los 20 ítems
+      & \SetCell[r=3]{c} El usuario abre el cuestionario final, lo responde y selecciona «Enviar»
+      & Cuestionario completo
+      & El sistema guarda la puntuación final para que el equipo investigador la compare con la inicial
+      & \SetCell[r=3]{c} Aviso del cuestionario final, cuestionario por pasos y mensaje de confirmación
+      & \SetCell[r=3]{c} {\textbullet\ Usar los mismos ítems y el mismo cálculo en ambas evaluaciones. \\ \textbullet\ Asociar los resultados con el participante.} \\
+     & & & & & &
+      & Aún no han pasado 14 días desde la evaluación inicial &
+      & Cuestionario no habilitado
+      & El sistema indica desde cuándo estará disponible & & \\
+     & & & & & &
+      & Quedan preguntas sin responder &
+      & Cuestionario incompleto
+      & El sistema solicita completar las preguntas pendientes & & \\
+\end{matrizhu}
+\end{table}
 
-        HU-01 \newline CA-01 & Quiero registrarme utilizando mi cuenta de Google para vincular mi perfil de forma automática, sin tener que completar un formulario de registro manual. \newline Para conocer mis hábitos de uso y disponer de información sobre mi comportamiento. & \textbf{Si:} El usuario selecciona una cuenta de Google válida y autoriza el acceso solicitado. \newline \textbf{Entonces:} El sistema obtiene los datos de identidad autorizados, crea el perfil de usuario y lo vincula con la cuenta de Google. \newline \textbf{Si:} El usuario cancela la autenticación, no selecciona una cuenta o se produce un error durante el proceso. \newline \textbf{Entonces:} El sistema no crea el perfil, informa que el registro no pudo completarse y permite intentar nuevamente. \\ \hline
-        HU-02 \newline CA-02 & Quiero iniciar sesión utilizando la cuenta de Google vinculada a mi perfil. \newline Para acceder de forma segura a mi cuenta, recuperar mi información personal y continuar con el seguimiento de mis hábitos digitales sin tener que recordar una contraseña adicional para Equilibria. & \textbf{Si:} La autenticación con Google se completa correctamente y la cuenta corresponde a un perfil existente. \newline \textbf{Entonces:} El sistema valida la cuenta y permite el acceso al perfil del usuario. \newline \textbf{Si:} El usuario cancela la autenticación, ocurre un error de conexión o la cuenta seleccionada no está vinculada a un perfil. \newline \textbf{Entonces:} El sistema no permite el acceso al perfil, muestra un mensaje informativo y ofrece la posibilidad de volver a intentarlo o registrarse si se trata de una cuenta nueva. \\ \hline
-        HU-03 \newline CA-03 & Quiero cerrar sesión para finalizar el acceso a mi cuenta de forma segura. \newline Para proteger mi información personal, evitar que otras personas accedan a mi perfil y asegurar que mis objetivos, métricas y registros de uso del smartphone permanezcan protegidos. & \textbf{Si:} El usuario solicita cerrar una sesión activa. \newline \textbf{Entonces:} El sistema finaliza la sesión, elimina o invalida las credenciales temporales correspondientes y redirige al usuario a la pantalla de bienvenida o inicio de sesión. \newline \textbf{Si:} Ocurre un error durante el cierre de sesión o el usuario intenta acceder a una pantalla privada después de cerrar sesión. \newline \textbf{Entonces:} Si ocurre un error, el sistema informa al usuario y gestiona el estado de la sesión de forma segura. \\ \hline
-        HU-04 \newline CA-04 & Quiero consultar el tiempo diario de uso de mi smartphone para conocer cuánto tiempo paso utilizando el dispositivo. \newline Para identificar mis hábitos digitales, conocer cuánto tiempo dedico al uso del smartphone y evaluar si estoy cumpliendo mis objetivos personales de uso. & \textbf{Si:} La aplicación cuenta con el permiso de acceso a los datos de uso y el sistema operativo proporciona información disponible. \newline \textbf{Entonces:} El sistema muestra el tiempo total de uso del día consultado. \newline \textbf{Si:} El usuario no ha concedido el permiso, no existen registros disponibles o se produce un error al consultar los datos. \newline \textbf{Entonces:} Si falta el permiso, la aplicación informa al usuario cómo habilitarlo. Si no hay registros o se produce un error, muestra un mensaje informativo y distingue la ausencia de datos de un tiempo de uso igual a cero. \\ \hline
-        HU-05 \newline CA-05 & Quiero consultar la frecuencia con la que reviso mi smartphone para identificar mis hábitos de consulta. \newline Para conocer cuántas veces activo la pantalla de mi dispositivo durante el día, reconocer mis patrones de consulta y tomar decisiones que me ayuden a mejorar mis hábitos digitales. & \textbf{Si:} El usuario ha concedido el permiso necesario y Android dispone de eventos de activación de pantalla. \newline \textbf{Entonces:} La aplicación muestra el número de activaciones de pantalla registradas durante el día seleccionado. \newline \textbf{Si:} Falta el permiso o no hay datos disponibles. \newline \textbf{Entonces:} Si falta el permiso, indica cómo habilitarlo; si no hay datos disponibles, informa de esta situación sin presentar un cero como si fuera un resultado confirmado. \\ \hline
-        HU-06 \newline CA-06 & Quiero consultar las aplicaciones que utilizo y sus horarios de uso para reconocer en qué momentos utilizo más el dispositivo. \newline Para identificar las aplicaciones que concentran mi tiempo de uso, reconocer las franjas horarias en las que utilizo más el smartphone y comprender mejor mis hábitos digitales. & \textbf{Si:} El usuario ha concedido el permiso de acceso a las estadísticas de uso y Android dispone de registros de las aplicaciones utilizadas. \newline \textbf{Entonces:} El sistema muestra las aplicaciones utilizadas, el tiempo registrado para cada una y los horarios o franjas del día en los que se produjo el uso, permitiendo identificar las aplicaciones y los periodos de mayor actividad. \newline \textbf{Si:} El permiso no está concedido, no existen registros disponibles o se produce un error al consultar la información. \newline \textbf{Entonces:} Si falta el permiso, la aplicación indica cómo habilitarlo; si no existen datos o ocurre un error, informa de la situación sin mostrar información incorrecta. \\ \hline
-        HU-07 \newline CA-07 & Quiero definir mis propios objetivos de uso del smartphone para establecer metas personales acordes con mis necesidades. \newline Para establecer límites de uso que se adapten a mis hábitos y necesidades, realizar un seguimiento de mi progreso y tomar decisiones orientadas a mejorar mi relación con el smartphone. & \textbf{Si:} El usuario introduce un objetivo válido y confirma su configuración. \newline \textbf{Entonces:} El sistema valida y guarda el objetivo, confirma la operación y permite consultar la meta configurada. \newline \textbf{Si:} El usuario deja campos obligatorios vacíos, introduce un valor inválido o cancela la operación. \newline \textbf{Entonces:} El sistema informa qué dato debe corregirse, no guarda una configuración inválida y conserva el objetivo anterior si ya existía. \\ \hline
-        HU-08 \newline CA-08 & Quiero configurar recordatorios para recibir avisos que me ayuden a cumplir mis objetivos cuando lo desee. \newline Para recibir notificaciones en los horarios que elija, recordar mis objetivos personales y gestionar mis hábitos digitales de acuerdo con mis preferencias. & \textbf{Si:} El usuario activa los recordatorios, configura un horario válido y dispone de los permisos necesarios para recibir notificaciones. \newline \textbf{Entonces:} El sistema guarda la configuración y programa los recordatorios en los horarios seleccionados. \newline \textbf{Si:} El usuario desactiva los recordatorios, introduce un horario inválido o no concede el permiso de notificaciones requerido. \newline \textbf{Entonces:} Si los recordatorios están desactivados, no programa nuevos avisos; si el horario es inválido, solicita corregirlo. Si falta el permiso de notificaciones, informa al usuario y explica cómo habilitarlo, sin activar avisos que no puedan mostrarse. \\ \hline
-        HU-09 \newline CA-09 & Quiero elegir si deseo realizar pausas saludables o utilizar otras intervenciones para gestionar mi uso del smartphone de acuerdo con mis preferencias. \newline Para seleccionar estrategias que me ayuden a regular el uso del dispositivo, incorporar descansos en mi rutina y mantener el control sobre las herramientas que utilizo para alcanzar mis objetivos personales. & \textbf{Si:} El usuario selecciona una o varias intervenciones disponibles y guarda sus preferencias. \newline \textbf{Entonces:} El sistema guarda las preferencias y habilita únicamente las intervenciones seleccionadas por el usuario. \newline \textbf{Si:} El usuario decide no activar ninguna intervención, cancela la configuración o introduce parámetros inválidos en una intervención configurable. \newline \textbf{Entonces:} Si el usuario no desea intervenciones, la aplicación permite continuar sin activarlas. Si cancela, no aplica cambios. \\ \hline
-        HU-10 \newline CA-10 & Quiero consultar la mascota virtual para visualizar mi progreso de forma motivadora. \newline Para observar mi avance en Equilibria de una manera visual y motivadora, relacionar el cumplimiento de mis actividades con la evolución de la mascota y mantener mi interés en mejorar mis hábitos de uso del smartphone. & \textbf{Si:} El usuario tiene un perfil creado y la aplicación dispone de la información de progreso guardada. \newline \textbf{Entonces:} El sistema muestra la mascota con la expresión correspondiente a su estado, la barra de progreso y los puntos acumulados por el usuario. \newline \textbf{Si:} Ocurre un error al cargar el progreso o todavía no existen actividades completadas. \newline \textbf{Entonces:} Si todavía no hay actividades completadas, muestra a Michi con el estado inicial y el progreso correspondiente. Si ocurre un error al recuperar la información, presenta un mensaje informativo sin mostrar datos incorrectos. \\ \hline
-        HU-11 \newline CA-11 & Quiero registrar y completar mis tareas personales y pausas saludables para obtener puntos y avanzar en mi progreso dentro de la aplicación móvil. \newline Para motivarme a cumplir mis objetivos personales, incorporar descansos saludables en mi rutina y visualizar mis avances mediante los puntos acumulados y el progreso de la mascota virtual. & \textbf{Si:} El usuario registra una tarea o pausa saludable y cumple las condiciones definidas para obtener puntos. \newline \textbf{Entonces:} El sistema registra la actividad, asigna los puntos correspondientes una sola vez y actualiza el progreso de la mascota virtual. \\ \hline
-        HU-12 \newline CA-12 & Quiero consultar la barra de progreso de la mascota virtual y desbloquear insignias o trofeos al alcanzar los puntos necesarios para reconocer mis avances. \newline Para visualizar mi progreso en Equilibria, reconocer mis logros y mantener la motivación para completar mis tareas personales y realizar pausas saludables que contribuyan a mejorar mis hábitos de uso del smartphone. & \textbf{Si:} El usuario consulta su progreso o alcanza el umbral de puntos establecido para desbloquear una recompensa. \newline \textbf{Entonces:} El sistema muestra la barra de progreso actualizada según los puntos acumulados y desbloquea la insignia o el trofeo correspondiente cuando se alcanza el umbral definido. \newline \textbf{Si:} El usuario todavía no tiene puntos suficientes, intenta reclamar una recompensa ya obtenida o se produce un error al cargar el progreso. \newline \textbf{Entonces:} Si no hay puntos suficientes, la recompensa permanece bloqueada y se muestra el progreso restante. Si la recompensa ya fue obtenida, no se vuelve a conceder. \\ \hline
-        HU-13 \newline CA-13 & Quiero consultar mi progreso diario y semanal para identificar cambios en mis hábitos de uso del smartphone. \newline Para reconocer la evolución de mis hábitos digitales, comparar mis resultados entre diferentes días y semanas, y evaluar si estoy avanzando hacia mis objetivos personales. & \textbf{Si:} Existen registros disponibles para el periodo seleccionado. \newline \textbf{Entonces:} El sistema muestra un resumen del progreso diario o semanal con las métricas disponibles, permitiendo identificar cambios en el uso del smartphone y en las actividades realizadas. \newline \textbf{Si:} No hay registros suficientes o se produce un error al consultar las estadísticas. \newline \textbf{Entonces:} El sistema informa que no existen datos para el periodo o que no fue posible cargarlos, sin mostrar resultados incorrectos. \\ \hline
-        HU-14 \newline CA-14 & Quiero consultar el cumplimiento de mis objetivos para conocer mis avances y las metas que todavía debo alcanzar. \newline Para evaluar mi progreso respecto a los objetivos personales que he definido, identificar las metas cumplidas y reconocer las áreas en las que puedo mejorar mis hábitos de uso del smartphone. & \textbf{Si:} El usuario tiene objetivos configurados y existen datos suficientes para evaluar su cumplimiento. \newline \textbf{Entonces:} El sistema presenta los objetivos configurados, los resultados registrados y su estado de cumplimiento para el periodo consultado. \\ \hline
-        HU-15 \newline CA-15 & Quiero consultar mi historial de tareas, pausas y recompensas para revisar mi participación en la aplicación móvil. \newline Para conocer las actividades que he completado, revisar las pausas saludables que he registrado y consultar los puntos, insignias o trofeos que he obtenido durante mi participación en la aplicación. & \textbf{Si:} Existen registros de tareas, pausas saludables o recompensas asociadas al usuario. \newline \textbf{Entonces:} El sistema muestra el historial de actividades y recompensas con información como el tipo de registro, la fecha, el estado y los puntos obtenidos cuando corresponda. \newline \textbf{Si:} El historial está vacío o se produce un error al recuperar los registros. \newline \textbf{Entonces:} Si no existen registros, informa que el historial está vacío; si ocurre un error, muestra un mensaje informativo sin alterar ni duplicar la información almacenada. \\ \hline
-        HU-16 \newline CA-16 & Quiero responder un cuestionario inicial de nomofobia antes de utilizar la aplicación móvil. \newline Para registrar mi situación inicial y establecer una referencia que permita evaluar posibles cambios al finalizar la intervención. & \textbf{Si:} El usuario responde todos los ítems. \newline \textbf{Entonces:} El sistema guarda las respuestas, calcula la puntuación y registra la fecha. \newline \textbf{Si:} El usuario deja preguntas pendientes o se produce un error al guardar. \newline \textbf{Entonces:} Solicita completar las preguntas pendientes o informa del error y permite reintentar. \\ \hline
-        HU-17 \newline CA-17 & Quiero responder un cuestionario final de nomofobia después de utilizar la aplicación móvil. \newline Para comparar mis resultados iniciales y finales e identificar posibles cambios en mi nivel de nomofobia. & \textbf{Si:} Completa el cuestionario y existe una evaluación inicial. \newline \textbf{Entonces:} El sistema guarda la puntuación final y muestra la comparación con el resultado inicial. \newline \textbf{Si:} Deja preguntas pendientes, no existe evaluación inicial o ocurre un error al guardar. \newline \textbf{Entonces:} Solicita completar las preguntas, informa si falta la evaluación inicial o permite reintentar si ocurre un error. \\ \hline
-
-    \end{longtable}
-}

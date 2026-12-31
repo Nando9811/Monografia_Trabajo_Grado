@@ -10,7 +10,7 @@ En este capítulo se describe el diseño de Equilibria, la aplicación móvil pr
 
 El diseño siguió el enfoque de Diseño Centrado en el Usuario, que organiza el trabajo en actividades iterativas: comprender el contexto de uso, especificar los requisitos de los usuarios, producir soluciones de diseño y evaluarlas frente a esos requisitos \cite{ISO9241210}. Este capítulo corresponde a las tres primeras fases de la metodología descrita en el \autoref{cap:introduccion} y a la arquitectura que les da soporte.
 
-La información provino de tres fuentes: una primera encuesta que midió la nomofobia con el NMP-Q, una segunda encuesta sobre hábitos de uso y preferencias de diseño, y los hallazgos de la revisión de literatura (Tabla \ref{tab:hallazgosDiseno}). El diseño no fue lineal. Las historias de usuario, los prototipos y las reglas de la intervención se revisaron varias veces a medida que se construía la aplicación. Por ello, cuando una decisión cambió, el capítulo describe la que quedó vigente en la versión 0.17.0 y señala qué se modificó.
+La información provino de tres fuentes: una primera encuesta que midió la nomofobia con el NMP-Q, una segunda encuesta sobre hábitos de uso y preferencias de diseño, y los hallazgos de la revisión de literatura (Tabla \ref{tab:hallazgosDiseno}). El diseño no fue lineal. Las historias de usuario, los prototipos y las reglas de la intervención se revisaron varias veces a medida que se construía la aplicación. El capítulo describe el diseño vigente en la versión 0.17.0.
 
 % ================================================================== %
 \section{Análisis del usuario y del contexto}
@@ -65,25 +65,30 @@ Los perfiles muestran que el tiempo de uso no basta para describir la relación 
 \label{sec:requisitos}
 % ================================================================== %
 
-\subsection{Historias de usuario}
-\label{subsec:historiasUsuario}
+Los requisitos describen lo que debe hacer la aplicación y con qué calidad; las historias de usuario expresan esas mismas necesidades desde el punto de vista de la persona que la utiliza. Ambos se definieron a partir del análisis de los usuarios y de los hallazgos de la revisión de literatura.
 
-Las necesidades identificadas se expresaron como historias de usuario. Una primera versión reunió 11 historias en cinco épicas, centradas en el monitoreo, la intervención adaptativa y la gestión de notificaciones. Al revisar los prototipos se elaboró una segunda versión con 17 historias en seis épicas, que añadió el acceso con cuenta, la mascota virtual y la evaluación con el NMP-Q. La Tabla \ref{tab:historiasUsuario} presenta esta segunda versión, que es la que guio el desarrollo.
-
-\input{tablas/tablaHistoriasUsuario.tex}
-
-\subsection{Requisitos funcionales y no funcionales}
+\subsection{Requisitos funcionales}
 \label{subsec:requisitosFuncionales}
 
-Los requisitos funcionales se definieron junto con la primera versión de las historias. La Tabla \ref{tab:requisitosFuncionales} los relaciona con las historias vigentes e indica hasta dónde se cubren en la versión 0.17.0 de la aplicación.
+La Tabla \ref{tab:requisitosFuncionales} presenta los 12 requisitos funcionales, las historias de usuario con las que se relacionan y la forma en que los atiende la versión 0.17.0 de la aplicación.
 
 \input{tablas/tablaRequisitosFuncionales.tex}
 
-De los 13 requisitos, 8 se cubren por completo, 4 de forma parcial y uno no se incluyó. Los parciales comparten una causa: el diseño inicial preveía que el sistema aprendiera el patrón habitual de cada persona y cambiara por sí solo el tipo de intervención. Esta versión utiliza en su lugar reglas fijas basadas en un límite personal, que son más fáciles de explicar al usuario y de analizar en el estudio. El requisito RF10, sobre la gestión de notificaciones de otras aplicaciones, quedó fuera del alcance a pesar de que 21 de los 22 encuestados desea distinguir los avisos urgentes de los que no lo son. Atenderlo exigiría leer las notificaciones de otras aplicaciones, un permiso especialmente sensible, por lo que se plantea como trabajo futuro.
+De los 12 requisitos, 8 se cumplen por completo y 4 de forma parcial. RF03, RF04 y RF06 se resolvieron con reglas basadas en el límite personal y en las preferencias de cada usuario, porque son fáciles de explicar y de analizar en el estudio. RF09 se limita a los momentos en que la persona realiza una tarea o una pausa, en coherencia con el enfoque no restrictivo de la propuesta.
 
-Los requisitos no funcionales y la forma en que se atienden se resumen en la Tabla \ref{tab:requisitosNoFuncionales}.
+\subsection{Requisitos no funcionales}
+\label{subsec:requisitosNoFuncionales}
+
+Los requisitos no funcionales se agrupan en seguridad, usabilidad y rendimiento. La Tabla \ref{tab:requisitosNoFuncionales} resume cómo se atienden en el diseño.
 
 \input{tablas/tablaRequisitosNoFuncionales.tex}
+
+\subsection{Historias de usuario}
+\label{subsec:historiasUsuario}
+
+Los requisitos se desarrollaron en 17 historias de usuario, organizadas en seis épicas: acceso, monitoreo, objetivos, mascota y actividades, seguimiento y evaluación con el NMP-Q. La Tabla \ref{tab:historiasUsuario} las resume. El detalle de cada una, con sus criterios de aceptación y escenarios, se presenta en el Anexo B.
+
+\input{tablas/tablaHistoriasUsuario.tex}
 
 % ================================================================== %
 \section{Diseño de la intervención}
@@ -184,7 +189,7 @@ Los prototipos permitieron revisar la navegación y el contenido antes de progra
 
 \input{tablas/tablaPrototipos.tex}
 
-Las primeras láminas (Figura \ref{fig:prototiposLaminas}) representaron los módulos derivados de las 11 historias iniciales. En ellas aún aparecen límites por aplicación y recomendaciones adaptativas, que después se simplificaron. Los valores y nombres que muestran son ficticios.
+Las primeras láminas (Figura \ref{fig:prototiposLaminas}) representaron las primeras ideas de los módulos de monitoreo, intervención y reducción progresiva. Son bocetos: el diseño se ajustó en las versiones posteriores, y los valores y nombres que muestran son ficticios.
 
 \input{figuras/prototiposLaminas.tex}
 
@@ -202,7 +207,7 @@ La interfaz sigue cuatro pautas: una barra inferior fija para llegar a cualquier
 \subsection{Vista general}
 \label{subsec:vistaGeneral}
 
-La arquitectura se documentó con los primeros niveles del modelo C4\footnote{Modelo C4 para describir arquitecturas de software: \url{https://c4model.com/}}, que describe un sistema desde su entorno hacia sus partes internas. La Figura \ref{fig:arquitecturaContexto} presenta el contexto. El diseño inicial contemplaba un servidor propio; se reemplazó por servicios en la nube de Firebase, que cubren la autenticación y el almacenamiento sin necesidad de mantener un servidor.
+La arquitectura se documentó con los primeros niveles del modelo C4\footnote{Modelo C4 para describir arquitecturas de software: \url{https://c4model.com/}}, que describe un sistema desde su entorno hacia sus partes internas. La Figura \ref{fig:arquitecturaContexto} presenta el contexto. La aplicación utiliza los servicios en la nube de Firebase, que cubren la autenticación y el almacenamiento sin necesidad de mantener un servidor propio.
 
 \input{figuras/arquitecturaContexto.tex}
 

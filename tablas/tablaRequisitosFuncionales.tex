@@ -4,15 +4,15 @@
 
     \begin{longtable}{c L{5cm} L{1.8cm} L{1.7cm} L{4cm}}
 
-        \caption{\centering{Requisitos funcionales, historias asociadas y alcance en la versión 0.17.0.}}
+        \caption{\centering{Requisitos funcionales, historias asociadas y cumplimiento en la versión 0.17.0.}}
         \label{tab:requisitosFuncionales} \\
 
         \hline
-        \textbf{ID} & \textbf{Requisito: el sistema deberá\ldots} & \textbf{Historias} & \textbf{Alcance} & \textbf{Observación} \\ \hline
+        \textbf{ID} & \textbf{Requisito: el sistema deberá\ldots} & \textbf{Historias} & \textbf{Estado} & \textbf{Cómo se atiende} \\ \hline
         \endfirsthead
 
         \multicolumn{5}{l}{\textit{Continuación de la Tabla \ref{tab:requisitosFuncionales}}} \\ \hline
-        \textbf{ID} & \textbf{Requisito: el sistema deberá\ldots} & \textbf{Historias} & \textbf{Alcance} & \textbf{Observación} \\ \hline
+        \textbf{ID} & \textbf{Requisito: el sistema deberá\ldots} & \textbf{Historias} & \textbf{Estado} & \textbf{Cómo se atiende} \\ \hline
         \endhead
 
         \multicolumn{5}{r}{\textit{Continúa en la siguiente página}} \\
@@ -20,19 +20,18 @@
 
         \endlastfoot
 
-        RF01 & registrar el tiempo diario de uso del smartphone & HU-04 & Completo & Tiempo total por día \\ \hline
-        RF02 & registrar la frecuencia de revisión y las aplicaciones utilizadas & HU-05, HU-06 & Completo & La frecuencia se mide por encendidos de pantalla \\ \hline
-        RF03 & analizar tiempo, frecuencia, aplicaciones y momentos para identificar patrones & HU-06, HU-13 & Parcial & Muestra uso por franja y tendencias; no clasifica patrones de forma automática \\ \hline
-        RF04 & detectar cambios relevantes respecto al patrón habitual & HU-07 & Parcial & Compara el uso con el límite personal, no con un patrón aprendido \\ \hline
-        RF05 & determinar cuándo un comportamiento requiere una intervención & HU-07, HU-09 & Completo & Mediante umbrales de tiempo (sección \ref{subsec:reglasIntervencion}) \\ \hline
-        RF06 & seleccionar el tipo de intervención según el comportamiento y las preferencias & HU-09 & Parcial & Respeta las preferencias; el tipo de intervención no cambia solo \\ \hline
-        RF07 & permitir establecer metas y límites personalizados & HU-07 & Completo & Límite diario y reto semanal \\ \hline
-        RF08 & generar recomendaciones y pausas para reducir progresivamente el uso & HU-08, HU-09 & Completo & Pausas, respiración, descanso visual y tareas \\ \hline
-        RF09 & permitir periodos de concentración o no interrupción & HU-09 & Parcial & Solo mientras se realiza una tarea o pausa \\ \hline
-        RF10 & clasificar, agrupar, retrasar o silenciar notificaciones según su relevancia & --- & No incluido & Se propone como trabajo futuro \\ \hline
-        RF11 & mostrar estadísticas y tendencias sobre la evolución del uso & HU-13 a HU-15 & Completo & Resumen por día y por semana \\ \hline
-        RF12 & emitir señales hápticas y sonoras configurables & HU-08, HU-09 & Completo & Sección \ref{subsec:disenoSenales} \\ \hline
-        RF13 & asignar puntos, logros o rachas al cumplir las metas & HU-10 a HU-12 & Completo & Sección \ref{subsec:disenoGamificacion} \\ \hline
+        RF01 & registrar el tiempo diario de uso del smartphone & HU-04 & Cumplido & Tiempo total por día \\ \hline
+        RF02 & registrar la frecuencia de revisión y las aplicaciones utilizadas & HU-05, HU-06 & Cumplido & La frecuencia se mide por encendidos de pantalla \\ \hline
+        RF03 & analizar tiempo, frecuencia, aplicaciones y momentos para identificar patrones & HU-06, HU-13 & Parcial & Muestra el uso por franja horaria y las tendencias, para que la persona reconozca sus patrones \\ \hline
+        RF04 & detectar cambios relevantes respecto al patrón habitual & HU-07 & Parcial & Compara el uso del día con el límite personal, que se calcula a partir del uso previo \\ \hline
+        RF05 & determinar cuándo un comportamiento requiere una intervención & HU-07, HU-09 & Cumplido & Mediante umbrales de tiempo (sección \ref{subsec:reglasIntervencion}) \\ \hline
+        RF06 & seleccionar el tipo de intervención según el comportamiento y las preferencias & HU-09 & Parcial & El usuario elige las intervenciones y cada una se activa con su propia regla \\ \hline
+        RF07 & permitir establecer metas y límites personalizados & HU-07 & Cumplido & Límite diario y reto semanal \\ \hline
+        RF08 & generar recomendaciones y pausas para reducir progresivamente el uso & HU-08, HU-09 & Cumplido & Pausas, respiración, descanso visual y tareas \\ \hline
+        RF09 & permitir periodos de concentración o no interrupción & HU-09 & Parcial & Disponible mientras se realiza una tarea o una pausa \\ \hline
+        RF10 & mostrar estadísticas y tendencias sobre la evolución del uso & HU-13 a HU-15 & Cumplido & Resumen por día y por semana \\ \hline
+        RF11 & emitir señales hápticas y sonoras configurables & HU-08, HU-09 & Cumplido & Sección \ref{subsec:disenoSenales} \\ \hline
+        RF12 & asignar puntos, logros o rachas al cumplir las metas & HU-10 a HU-12 & Cumplido & Sección \ref{subsec:disenoGamificacion} \\ \hline
 
     \end{longtable}
 }
